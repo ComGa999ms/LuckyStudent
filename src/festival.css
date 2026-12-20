@@ -1,0 +1,35 @@
+.courseMap,.quest{position:absolute;inset:0;overflow:hidden;background:#8fce73}
+.courseMap.bay{background:#91d7a0}
+.courseMap>svg{display:block}
+.active .courseMap .stride{animation:gallop .39s ease-in-out infinite alternate}
+.courseMap .rear{animation-delay:-.2s!important}
+.raceBadge,.podium{position:absolute;top:3%;left:2%;background:#10294de8;color:white;border-radius:16px;padding:.55em .9em;font-weight:800;font-size:clamp(12px,3cqh,22px);box-shadow:0 4px 12px #09243638}
+.podium{left:auto;right:2%;font-size:clamp(11px,2.4cqh,18px);line-height:1.7;max-width:42%}
+.podium div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.podium div:first-child,.podium b{color:#ffda68}
+.diceRule,.routeChips{position:absolute;left:0;right:0;text-align:center;color:white;font-weight:800;top:6%;font-size:clamp(12px,min(3cqh,3.3cqw),22px)}
+.routeChips{top:auto;bottom:5%;display:flex;justify-content:center;gap:.5cqw}
+.routeChips b{background:#063734;border-radius:50%;width:min(6cqw,7cqh);line-height:min(6cqw,7cqh);font-size:min(2.5cqw,3cqh)}
+.routeChips .here{background:#ffdb68;color:#102949;transform:scale(1.16)}
+.future{opacity:.45}
+.g8 .diceTable .readout{bottom:17%}
+.stage:has(.diceWinner) :is(.routeChips,.diceRule){display:none}
+.quest{background:radial-gradient(ellipse at 50% 80%,#c94868,#65234e 48%,#291639);text-align:center;color:white;padding-top:5cqh;font-weight:800;font-size:clamp(13px,min(4cqh,4cqw),30px)}
+.quest.sea{background:radial-gradient(ellipse at 50% 0%,#197997,#103459 45%,#06859e 46%,#09b3b8)}
+.quest:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff4 1px,transparent 2px) 0 0/40px 40px;animation:driftQuest 5s linear infinite;pointer-events:none}
+@keyframes driftQuest{to{background-position:80px 40px}}
+.quest small{color:#ffe290;letter-spacing:.08em}
+.quest p{margin:2cqh 0}
+.quest button{position:absolute;top:32%;height:39%;width:23%;padding:0;background:none;border:0;box-shadow:none;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;opacity:1}
+.quest button .token{position:relative;inset:auto;width:100%;height:74%;display:grid;place-items:center}
+.quest .token :is(svg,.giftWrap){width:100%;height:100%;max-height:28cqh}
+.quest button b{padding:.22em .85em;border-radius:2em;background:#102949;color:white;font-size:clamp(13px,3cqh,24px)}
+.quest button:is(.gold,:enabled:hover,:focus-visible){filter:drop-shadow(0 0 14px #ffdc59)}
+.quest button.gold b{background:#ffd14b;color:#142349}
+.quest footer{position:absolute;bottom:9%;width:100%;font-size:.76em}
+.quest meter{display:block;width:50%;margin:1em auto;height:.65em;accent-color:#ffe084}
+.quest .boat{position:absolute;top:69%;width:10%;transform:translateX(-50%);transition:left 1.1s ease-in-out}
+.stage .unwrap .lid,.stage .chest .lid{animation-duration:10.8s;animation-play-state:paused;animation-delay:var(--seek)}
+.active .courseMap .duckBody{animation:paddle .26s ease-in-out infinite alternate}
+.stage .quest footer{display:block;height:auto}.g8 .stage .readout{max-width:96%;text-align:center}.g8 .stage .readout span{font-size:min(3cqh,3.2cqw)}
+.active .courseMap .front{animation-direction:alternate-reverse}.courseMap .stride{transform-origin:0 0}

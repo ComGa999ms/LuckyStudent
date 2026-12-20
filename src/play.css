@@ -1,0 +1,121 @@
+.cursorBubbles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 200;
+}
+.cursorBubbles i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid;
+  background:
+    radial-gradient(circle at 29% 25%, white 10%, transparent 15%),
+    color-mix(in srgb, currentColor 26%, transparent);
+  box-shadow: 0 0 6px currentColor;
+}
+#root .rollCall {
+  border: 1px solid #95cfc4;
+  background: #e1f8f1;
+  color: #066458;
+  box-shadow: 0 2px 0 #85c4b7;
+}
+[data-theme='dark'] #root .rollCall {
+  background: #174644;
+  border-color: #35786e;
+  color: #acffec;
+  box-shadow: 0 2px 0 #0c3234;
+}
+#root .rollCall:hover {
+  filter: brightness(0.95);
+  transform: translateY(-2px);
+}
+.rollCall b {
+  background: #ffdbb4;
+  color: #993d18;
+  border-radius: 50px;
+  min-width: 23px;
+  padding: 2px 6px;
+  font-size: 13px;
+}
+.attendanceSummary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  font-size: 15px;
+}
+.attendanceSummary strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.attendanceSummary b {
+  color: #b53835;
+  background: #ffe7dc;
+  border-radius: 30px;
+  padding: 6px 12px;
+}
+.attendanceRows.rows {
+  max-height: 53dvh;
+  scrollbar-width: thin;
+}
+.rows.attendanceRows label {
+  padding: 8px;
+  border-radius: 12px;
+  border: 0;
+  margin-block: 2px;
+}
+.rows.attendanceRows label:hover {
+  background: var(--well);
+}
+.attendanceRows label strong {
+  flex: 1;
+  font-weight: 600;
+}
+.attendanceRows label b {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--highlight);
+  color: var(--choice);
+}
+.attendanceRows label.away,
+.rows.attendanceRows label.away:hover {
+  background: #fe815723;
+}
+#root .attendanceRows input {
+  accent-color: #df5433;
+}
+@media (max-width: 710px) {
+  .chooser {
+    flex-wrap: wrap;
+  }
+  .chooser .picker {
+    max-width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-basis: 100%;
+  }
+  .chooser .selectClass strong {
+    max-width: 45vw;
+  }
+  .chooser button.rollCall {
+    padding: 0 14px;
+  }
+  .game nav .rollCall {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .game nav .rollCall svg {
+    display: none;
+  }
+}
+@media (max-width: 400px) {
+  .game nav h2 {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,497 @@
+.diceTable {
+  position: absolute;
+  inset: 0;
+  padding: clamp(8px, 2.6cqh, 22px);
+  background:
+    repeating-linear-gradient(4deg, #4d211b1c 0 2px, transparent 3px 8px),
+    linear-gradient(145deg, #b06a38, #693829 35%, #bf8044 70%, #73341b);
+  box-shadow:
+    inset 0 3px 4px #ffdc9f,
+    inset 0 -6px 10px #34181e;
+}
+.felt {
+  height: 100%;
+  position: relative;
+  border: 3px solid #edb16b;
+  border-radius: 24px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #219884 0, #126357 55%, #093d3d);
+  box-shadow:
+    inset 0 14px 32px #061523aa,
+    0 2px 1px #ffeca2;
+}
+.felt:before {
+  content: '';
+  position: absolute;
+  inset: 3cqh;
+  border: 2px dashed #e2fce54a;
+  border-radius: 18px;
+}
+.felt:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(70deg, transparent 0 2px, #00152310 2px 3px);
+}
+.diceBoard {
+  font-size: min(20cqh, 15cqw);
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  perspective: 9em;
+}
+.solid,
+.castShadow {
+  position: absolute;
+  top: -0.5em;
+  left: -0.5em;
+  width: 1em;
+  height: 1em;
+}
+.solid {
+  transform-style: preserve-3d;
+}
+.castShadow {
+  background: #001921;
+  height: 0.49em;
+  top: -0.26em;
+  border-radius: 45%;
+  filter: blur(0.075em);
+}
+.pipFace,
+.coreFace {
+  position: absolute;
+  inset: 0;
+  border-radius: 15%;
+  backface-visibility: hidden;
+  background: #eee9df;
+}
+.pipFace {
+  background: linear-gradient(140deg, #fffef8, #f7f3ea 65%, #ddd8c9);
+  box-shadow:
+    inset 0.017em 0.018em 0.03em #fff,
+    inset -0.014em -0.02em 0.035em #b6b4ac;
+}
+.coreFace {
+  border-radius: 8%;
+}
+.pipFace i {
+  width: 18%;
+  aspect-ratio: 1;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 45% 90%, #394658, #111932);
+  box-shadow:
+    inset 0 0.024em 0.027em #030918b0,
+    0 0.012em 0.009em #fff;
+}
+.pipFace:first-child i {
+  background: #e93840;
+  width: 35%;
+}
+.readout {
+  position: absolute;
+  bottom: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1cqh 2.5cqh;
+  border-radius: 15px;
+  color: #fff2cf;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: #092f30;
+  border: 1px solid #ffe39e99;
+  font-size: clamp(15px, 3.3cqh, 24px);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: inset 0 2px 5px #081c20;
+}
+.readout strong {
+  color: #ffe28e;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6em;
+}
+.readout.landing {
+  box-shadow: 0 0 28px #fede70aa;
+}
+.meet {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#67c7ff 0, #dbf3fc 16%, #6ca747 18%);
+  --land: #389574;
+  --line: #f7eccc;
+}
+.meet.river {
+  --land: #30988e;
+  --line: #8ce6ff;
+}
+.horizon {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 18%;
+  background:
+    radial-gradient(ellipse 24px 10px at 82px 32%, white 93%, transparent 100%) 0 0/340px 100%,
+    radial-gradient(ellipse 43px 8px at 95px 39%, white 94%, transparent 100%) 0 0/340px 100%,
+    radial-gradient(ellipse 90px 42% at 50% 111%, var(--land) 98%, transparent 100%) 0 0/240px 100%,
+    radial-gradient(ellipse 155px 55% at 50% 111%, #75c979 98%, transparent 100%) 0 0/350px 100%;
+}
+.rail {
+  position: absolute;
+  top: 15.6%;
+  width: 100%;
+  height: 3.2%;
+  background: repeating-linear-gradient(90deg, white 0 8px, transparent 8px 52px);
+  border-block: 4px solid white;
+}
+.river .rail {
+  border: none;
+  background: repeating-linear-gradient(90deg, #f55 0 24px, white 24px 48px);
+  height: 1.1%;
+  top: 18%;
+}
+.raceInfo {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 13px;
+  border-radius: 15px;
+  background: #102a4bf2;
+  color: white;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+  font-size: clamp(14px, 3.2cqh, 26px);
+  box-shadow: 0 3px 5px #1b425a40;
+}
+.raceInfo b {
+  color: #ffe183;
+}
+.raceInfo span {
+  font-size: 0.8em;
+}
+.raceInfo strong {
+  max-width: 58cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.course {
+  position: absolute;
+  inset: 19% 0 0;
+  border-block: solid 4px var(--line);
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse 8px 2px at 20px 18px, #9465334a 97%, transparent) 0 0/135px 41px,
+    radial-gradient(ellipse 6px 2px at 87px 10px, #fff6bd66 97%, transparent) 0 0/185px 35px,
+    linear-gradient(#ddab69, #ecca89);
+}
+.river .course {
+  background:
+    radial-gradient(ellipse 18px 2px at 36px 16px, #acf5f7a6 90%, transparent) 0 0/129px 45px,
+    radial-gradient(ellipse 17px 3px at 102px 35px, #0286be55 90%, transparent) 0 0/200px 66px,
+    linear-gradient(#1f98d6, #4ac8ea);
+}
+.raceLane {
+  display: flex;
+  align-items: center;
+  position: relative;
+  max-height: 33%;
+  margin: auto 0;
+  width: 100%;
+  border-bottom: 2px dashed #fff8;
+}
+.raceLane:nth-child(odd) {
+  background: #7431160a;
+}
+.finishLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: clamp(14px, 2.4cqw, 36px);
+  background: repeating-conic-gradient(#172438 0 25%, white 0 50%) 0 0/100% min(2.4cqw, 36px);
+}
+.pace {
+  position: absolute;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  transform: translateX(-100%);
+  width: fit-content;
+  max-width: 25cqw;
+}
+.pace svg {
+  height: 99%;
+  width: auto;
+  max-width: 16cqw;
+  overflow: visible;
+  flex: none;
+  filter: drop-shadow(0 2px 1px #25212d33);
+}
+.startingGrid b,
+.pace b {
+  flex: none;
+  background: currentColor;
+  width: clamp(20px, 4.5cqh, 34px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px #14203330;
+}
+.startingGrid em,
+.pace b em {
+  color: #162337;
+  font:
+    bold clamp(12px, 2.6cqh, 18px) 'Segoe UI',
+    sans-serif;
+}
+.startingGrid span,
+.pace span {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.4cqw;
+  padding: 2px 7px;
+  font-weight: 700;
+  color: #102d4b;
+  border-radius: 6px;
+  background: #ffffffdf;
+  font-size: clamp(12px, 2.5cqh, 18px);
+  white-space: nowrap;
+  max-width: 14cqw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pace .mount {
+  transform: translateY(-7%);
+}
+.active .pace .stride {
+  animation: gallop 0.39s ease-in-out infinite alternate;
+  transform-origin: 0 0;
+}
+.active .pace .front {
+  animation-direction: alternate-reverse;
+}
+.active .pace .far {
+  animation-delay: -0.24s;
+}
+.active .pace .shin {
+  transform-origin: 0 20px;
+  animation: flexLeg 0.39s ease-in-out infinite alternate;
+}
+.active .pace .front .shin {
+  animation-direction: alternate-reverse;
+}
+.active .pace .tail {
+  animation: swish 0.31s infinite alternate;
+  transform-origin: 43px 44px;
+}
+.active .pace .saddle {
+  animation: saddle 0.195s ease-in-out infinite alternate;
+}
+.active .pace .duckBody {
+  animation: paddle 0.26s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+.active .pace:after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  bottom: 5%;
+  width: 9%;
+  aspect-ratio: 1.6;
+  border-radius: 50%;
+  background: white;
+  animation: dust 0.42s infinite linear;
+  animation-delay: inherit;
+}
+@keyframes dust {
+  to {
+    transform: translate(-44px, -8px) scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes gallop {
+  from {
+    transform: rotate(-51deg);
+  }
+  to {
+    transform: rotate(49deg);
+  }
+}
+@keyframes flexLeg {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(62deg);
+  }
+}
+@keyframes swish {
+  to {
+    transform: rotate(20deg);
+  }
+}
+@keyframes saddle {
+  to {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+@keyframes paddle {
+  from {
+    transform: rotate(-6deg) translateY(-4%);
+  }
+  to {
+    transform: rotate(6deg) translateY(3%);
+  }
+}
+@media (max-width: 640px) {
+  .raceInfo span,
+  .pace span {
+    display: none;
+  }
+  .raceInfo {
+    gap: 6px;
+    padding: 7px;
+  }
+  .pace svg {
+    max-width: 14cqw;
+  }
+  .pace {
+    transform: translateX(-100%);
+  }
+}
+.sectorName {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform-origin: left center;
+  transform: rotate(90deg);
+  width: 29%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.wheel > div {
+  pointer-events: none;
+}
+.wheel {
+  box-shadow:
+    0 0 0 1cqw #ffefd4,
+    0 1cqw 0 1.6cqw #bc702d,
+    0 4cqw 6cqw #2c121c4a;
+}
+.slotBody {
+  width: min(85cqw, 150cqh);
+  background: linear-gradient(135deg, #ff963f, #fa4457 28%, #bb2b43 78%, #ff805e);
+  border-radius: 5cqh;
+  padding: 0 3cqh;
+  border: 1cqh solid #ffca53;
+  box-shadow:
+    inset 0 0 0 0.5cqh #f9a476,
+    0 2cqh #873043,
+    0 4cqh 10cqh #36163352;
+}
+.marquee {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 7cqh;
+}
+.marquee i {
+  width: min(2.2cqh, 3cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffabe;
+  box-shadow:
+    0 0 2cqh #ffeb82,
+    0 0 4px white;
+  animation: blink 0.5s ease-in-out alternate infinite;
+}
+.marquee i:nth-child(even) {
+  animation-delay: -0.5s;
+}
+@keyframes blink {
+  from {
+    opacity: 0.45;
+  }
+}
+.reel {
+  height: 44cqh;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2cqh;
+  background: linear-gradient(#ad9e98, #fff6de 30%, white 45% 55%, #fff6de 70%, #ad9e98);
+  border: 0.9cqh solid #7e2834;
+  box-shadow: inset 0 0 3cqh #4b211b66;
+}
+.reel div,
+.reel i {
+  position: absolute;
+  top: 33.333%;
+  height: 33.333%;
+  width: 100%;
+  line-height: 14cqh;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: min(4.6cqw, 7cqh);
+  padding-inline: 12px;
+  color: #273552;
+  font-weight: 850;
+}
+.reel i {
+  border-block: 0.9cqh solid #ffbf3a;
+  box-shadow:
+    0 14cqh #9c543635,
+    0 -14cqh #9c543635;
+}
+.startingGrid {
+  position: absolute;
+  inset: 2%;
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+}
+.startingGrid > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.startingGrid svg {
+  height: 95%;
+  max-width: 46%;
+  overflow: visible;
+}
+.startingGrid span {
+  position: static;
+  max-width: 42%;
+  margin: 0;
+}
+.active .course .raceLane {
+  animation: close-up 0.24s ease-out;
+}
+@keyframes close-up {
+  from {
+    opacity: 0.4;
+    transform: scale(0.93);
+  }
+}
+@media (max-width: 780px) {
+  .startingGrid span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *,
+  .marquee i {
+    animation: none !important;
+  }
+}

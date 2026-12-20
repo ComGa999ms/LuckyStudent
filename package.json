@@ -1,0 +1,27 @@
+{
+  "name": "luckystudent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "standalone": "node standalone.mjs",
+    "test:browser": "npm run standalone && node tests/browser.mjs && node tests/large.mjs && node tests/theme.mjs && node tests/controls.mjs && node tests/adventure.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "lucide-react": "0.515.0",
+    "jszip": "3.10.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "postcss": "8.5.6",
+    "playwright": "1.58.2"
+  }
+}

@@ -1,0 +1,489 @@
+/* The camera looks straight down once both dice have settled. */
+.resting .diceBoard {
+  perspective: 120em;
+  transition: perspective 0.32s ease-out;
+}
+.diceTable .readout {
+  bottom: 10%;
+  font-size: clamp(17px, 4cqh, 30px);
+  animation: pop 0.3s ease-out;
+}
+.diceTable .castShadow {
+  filter: blur(0.05em);
+}
+.resting .solid {
+  filter: none;
+}
+.g8 .stage:has(.diceWinner) .diceBoard {
+  top: 23%;
+  font-size: min(20cqh, 20cqw);
+}
+.g8 .stage:has(.diceWinner) .readout {
+  top: 38%;
+  bottom: auto;
+  font-size: clamp(13px, 2.6cqh, 18px);
+}
+.diceWinner.winner {
+  position: absolute;
+  inset: auto 0 1%;
+  margin: auto;
+  max-height: 50%;
+  padding: 2px 8px 9px;
+  color: white;
+}
+.diceWinner.winner h2 {
+  font-size: clamp(15px, 4cqh, 24px);
+}
+.diceWinner.winner strong {
+  margin: 1cqh auto;
+  max-width: 92%;
+  width: fit-content;
+  font-size: min(6cqw, 7.3cqh);
+  padding: 0.9cqh 3cqw;
+}
+.diceWinner.winner button {
+  font-size: clamp(14px, 3.4cqh, 20px);
+  padding: 1cqh 3cqw;
+}
+.stage .winner h2 {
+  margin: 0 auto;
+}
+.fishingLake,
+.revealScene,
+.chart {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.shore,
+.rig,
+.chart > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.skiff {
+  position: absolute;
+  width: 27%;
+  height: 35%;
+  top: 4.2%;
+  left: 0;
+  animation: rockBoat 3.5s ease-in-out infinite alternate;
+  transform-origin: 72% 56%;
+}
+@keyframes rockBoat {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+.rig {
+  z-index: 2;
+}
+.bobber {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -100%);
+  border-radius: 60%;
+  height: 4cqh;
+  aspect-ratio: 0.57;
+  background: linear-gradient(#ff423b 0 50%, #fff 50%);
+  box-shadow: 0 2px 2px #00315977;
+}
+.swimmer {
+  position: absolute;
+  transform-origin: 93% 50%;
+  aspect-ratio: 144/78;
+  will-change: transform;
+}
+.swimmer > div,
+.koi {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.koi {
+  overflow: visible;
+}
+.fin {
+  transform-origin: 42px 40px;
+  animation: wagFin 0.36s ease-in-out infinite alternate;
+}
+@keyframes wagFin {
+  from {
+    transform: scaleX(0.55) rotate(-10deg);
+  }
+  to {
+    transform: scaleX(1) rotate(10deg);
+  }
+}
+.swimmer b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(11px, min(2.6cqw, 3.2cqh), 24px);
+  font-weight: 900;
+  color: #142844;
+  line-height: 1;
+  text-shadow: 0 1px #ffffff8c;
+}
+.catchCall {
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  z-index: 7;
+  padding: 1.7cqh 2cqw;
+  background: #113560e6;
+  color: white;
+  font-size: clamp(15px, min(4cqw, 5cqh), 32px);
+  border: 2px solid #ffffff70;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #1529573b;
+  font-weight: 800;
+}
+.splashRing {
+  position: absolute;
+  top: 35%;
+  width: 20%;
+  aspect-ratio: 5;
+  border-radius: 100%;
+  border: 0.9cqh solid white;
+  animation: ringOut 0.8s both;
+}
+@keyframes ringOut {
+  from {
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 0;
+  }
+}
+.g1 .stage:has(.objects),
+.present {
+  background: radial-gradient(ellipse at 50% 10%, #99478b, #43265f 60%, #261a43);
+  color: #fff;
+}
+.g3 .stage:has(.objects),
+.carnival {
+  background: linear-gradient(#268ae2, #71d3fd 58%, #ccf9ff);
+  color: #103663;
+}
+.g7 .stage:has(.objects),
+.voyage {
+  background: radial-gradient(ellipse at top, #40cecc, #0c8dac 56%, #114676);
+  color: #fff;
+}
+.g3 .stage:has(.objects):before,
+.clouds {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 12% 20% at 5% 95%, white 99%, transparent),
+    radial-gradient(ellipse 15% 28% at 21% 109%, white 99%, transparent),
+    radial-gradient(ellipse 19% 27% at 100% 90%, white 99%, transparent),
+    radial-gradient(ellipse 18% 23% at 73% 110%, white 99%, transparent),
+    radial-gradient(ellipse 10% 4% at 14% 15%, #ffffff90 98%, transparent),
+    radial-gradient(ellipse 6% 7% at 13% 14%, #ffffff90 98%, transparent);
+  pointer-events: none;
+  opacity: 0.8;
+}
+.g7 .stage:has(.objects):before,
+.chart {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 16px 2px at 25px 40px, #b1f7ed66 99%, transparent) 0 0/135px 82px,
+    radial-gradient(ellipse 12px 2px at 87px 6px, #d1fff944 99%, transparent) 0 0/115px 79px,
+    repeating-linear-gradient(0deg, transparent 0 63px, #fff1 63px 64px),
+    repeating-linear-gradient(90deg, transparent 0 63px, #fff1 63px 64px);
+}
+#root .stage .objects .tiles button {
+  background: none;
+  overflow: visible;
+  min-height: 0;
+}
+#root .stage .objects .tiles button:is(:hover, :focus-visible) {
+  background: #fff3;
+  transform: scale(1.11);
+  z-index: 2;
+}
+#root .stage .objects h3 {
+  font-weight: 800;
+  padding: 0.85cqh 2cqw;
+  border-radius: 40px;
+  background: #102c54d9;
+  color: white;
+  font-size: clamp(14px, 3.6cqh, 24px);
+}
+#root .stage .objects .pager {
+  color: #132d50;
+  background: #ffffffe0;
+  border-radius: 24px;
+}
+#root .stage .objects .pager button {
+  color: #132d50;
+}
+.token,
+.token svg,
+.giftWrap,
+.balloon,
+.islet {
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.tiles .token {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 4px 2px #0d315336);
+}
+.g3 .tiles .token {
+  animation: ballDrift 2.3s ease-in-out infinite alternate;
+}
+.g7 .tiles .token {
+  animation: islandDrift 2.4s ease-in-out infinite alternate;
+}
+.g1 .tiles .token {
+  animation: giftHop 3s ease-out infinite;
+}
+@keyframes ballDrift {
+  from {
+    transform: translate(-3%, -4%) rotate(-6deg);
+  }
+  to {
+    transform: translate(3%, 6%) rotate(7deg);
+  }
+}
+@keyframes islandDrift {
+  to {
+    transform: translateY(-6%) rotate(3deg);
+  }
+}
+@keyframes giftHop {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: translateY(-8%) rotate(-6deg);
+  }
+  13% {
+    transform: rotate(6deg);
+  }
+}
+.revealScene {
+  display: grid;
+  place-items: center;
+}
+.spotlight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#fffaddab, #fff8b51c);
+  clip-path: polygon(43% 0, 57% 0, 82% 88%, 18% 88%);
+}
+.plinth,
+.stageShadow {
+  position: absolute;
+  bottom: 7%;
+  width: min(72cqw, 94cqh);
+  height: 14%;
+  border-radius: 50%;
+  background: #f47779;
+  box-shadow:
+    0 1cqh #ffdc67,
+    0 5cqh #a42d58,
+    0 7cqh 5cqh #22113777;
+}
+.stageShadow {
+  bottom: 12%;
+  width: 42%;
+  height: 6%;
+  background: #58244e;
+  filter: blur(1cqh);
+  box-shadow: none;
+}
+.unwrap {
+  position: absolute;
+  bottom: 12%;
+  width: min(79cqw, 78cqh);
+  height: 59%;
+  transform-origin: 50% 85%;
+}
+.unwrap .lid {
+  animation: unwrap 7.2s cubic-bezier(0.22, 0.58, 0.36, 1) both;
+  transform-origin: 100px 60px;
+}
+@keyframes unwrap {
+  0%,
+  66% {
+    transform: none;
+  }
+  71% {
+    transform: translateY(-33px) rotate(-9deg);
+  }
+  82%,
+  100% {
+    transform: translate(142px, -335px) rotate(138deg);
+  }
+}
+.shard {
+  position: absolute;
+  width: 2.3cqh;
+  height: 3cqh;
+  border-radius: 3px;
+  box-shadow: inset 1px 1px 2px #fff7;
+}
+.coin {
+  width: 5cqh;
+  height: 5cqh;
+  border-radius: 50%;
+  border: 0.6cqh solid #ffe480;
+  box-shadow:
+    0 0.7cqh #ca7414,
+    inset 0 0.4cqh #e69523;
+}
+.prizeTicket {
+  position: absolute;
+  top: 14%;
+  z-index: 3;
+  min-width: min(45cqw, 35cqh);
+  padding: 2cqh 4cqh;
+  background: linear-gradient(125deg, #fff3bb, #ffd568);
+  border-radius: 3cqh;
+  border: 5px solid white;
+  outline: 2px dashed #c7822d;
+  outline-offset: -12px;
+  color: #302447;
+  box-shadow:
+    0 1cqh 0 #cc803e,
+    0 2cqh 3cqh #13354844;
+}
+#root .prizeTicket small {
+  display: block;
+  color: #92452e;
+  font-size: 4cqh;
+  font-weight: 800;
+}
+.prizeTicket strong {
+  display: block;
+  font-weight: 900;
+  font-size: min(15cqw, 16cqh);
+  line-height: 1.1;
+}
+.targetBall {
+  position: absolute;
+  height: 58%;
+  width: 45%;
+  pointer-events: none;
+}
+.dart {
+  position: absolute;
+  width: min(18cqw, 26cqh);
+  z-index: 3;
+}
+.falling {
+  position: absolute;
+  z-index: 3;
+  width: min(60cqw, 47cqh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.falling svg {
+  width: 100%;
+  display: block;
+}
+.falling .prizeTicket {
+  position: relative;
+  margin-top: -1cqh;
+}
+.chart {
+  transform-origin: 88% 50%;
+}
+.chart > div {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.islandA {
+  width: 20%;
+  left: 10%;
+  top: 59%;
+}
+.islandB {
+  width: 18%;
+  left: 49%;
+  top: 27%;
+}
+.islandC {
+  width: min(32cqw, 75cqh);
+  left: 86%;
+  top: 51%;
+}
+.pirate {
+  width: min(17cqw, 30cqh);
+  filter: drop-shadow(0 5px 2px #08295264);
+}
+.pirate svg {
+  display: block;
+}
+.chest {
+  position: absolute;
+  width: min(73cqw, 67cqh);
+  height: 52%;
+}
+.chest .lid {
+  transform-origin: 34px 82px;
+  animation: unlock 9.4s ease-out both;
+}
+@keyframes unlock {
+  0%,
+  77% {
+    transform: none;
+  }
+  85%,
+  100% {
+    transform: rotate(-48deg) translateY(-8px);
+  }
+}
+@media (max-width: 600px) {
+  .swimmer b {
+    font-size: clamp(10px, 3cqw, 15px);
+    padding: 2px 3px;
+    background: #fffadae6;
+    border-radius: 8px;
+  }
+  .prizeTicket {
+    padding: 16px 25px;
+  }
+  .catchCall {
+    font-size: 14px;
+  }
+  .diceWinner.winner button {
+    font-size: 14px;
+    padding: 9px 12px;
+  }
+  .diceWinner.winner strong {
+    font-size: 6.4cqw;
+  }
+  .diceTable .readout {
+    gap: 8px;
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage .token,
+  .stage .skiff,
+  .stage .fin {
+    animation: none !important;
+  }
+}

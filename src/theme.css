@@ -1,0 +1,165 @@
+.theme-picker {
+  position: relative;
+  flex: none;
+}
+.theme-options {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 20;
+  background: white;
+  border: 1px solid #dce5f4;
+  border-radius: 18px;
+  width: 214px;
+  padding: 7px;
+  box-shadow: 0 12px 32px #13235526;
+}
+nav .theme-options button {
+  justify-content: flex-start;
+  width: 100%;
+  border-radius: 11px;
+  gap: 10px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+.theme-options button[aria-pressed='true'] {
+  background: #eaf1ff;
+  color: #315add;
+}
+.theme-options button svg + svg {
+  margin-left: auto;
+}
+.theme-options svg {
+  color: inherit;
+}
+@media (max-width: 380px) {
+  nav:has(.logo) {
+    padding: 0 6px;
+    gap: 0;
+  }
+  nav .logo {
+    font-size: 18px;
+  }
+  nav .logo svg {
+    width: 29px;
+  }
+  nav:has(.logo) button:not(.icon) {
+    padding: 7px;
+  }
+  nav .theme-picker .icon {
+    width: 34px;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: #eef3ff;
+  background: #10182b;
+  --panel: #1a2540;
+  --edge: #364562;
+  --muted: #c0cee6;
+  --accent: #97b8ff;
+  --blue: #4165e1;
+}
+[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse at center top, #23365caa, transparent 65%),
+    radial-gradient(#27344f 1px, transparent 1.4px) 0 0/22px 22px,
+    linear-gradient(145deg, #101a30, #13182c);
+}
+[data-theme='dark'] header {
+  background: #111a30;
+  border-color: #293754;
+}
+[data-theme='dark'] :is(dialog, .theme-options) {
+  background: var(--panel);
+  border-color: var(--edge);
+}
+[data-theme='dark'] :is(.logo span, nav button) {
+  color: #eef3ff;
+}
+[data-theme='dark'] :is(.logo, .selectClass svg:first-child) {
+  color: var(--accent);
+}
+[data-theme='dark'] :is(nav button svg, .selectClass span, small, p) {
+  color: var(--muted);
+  border-color: var(--edge);
+}
+[data-theme='dark'] :is(.selectClass, select, textarea, input:not([type='checkbox'], [type='file'])) {
+  background: #142039;
+  border-color: #425374;
+  color: #eef3ff;
+}
+[data-theme='dark'] :is(dialog, footer, .status, .winner) button:not(.icon, .primary) {
+  background: #263655;
+  color: #edf3ff;
+  border-color: #405376;
+}
+[data-theme='dark'] button:not(.card, .primary, .tiles button):hover:not(:disabled),
+[data-theme='dark'] select:hover {
+  background: #33466a;
+}
+[data-theme='dark']
+  :is(.theme-options button[aria-pressed='true'], dialog button.selected:not(.icon, .primary)) {
+  background: #2c4272;
+  color: #c0d5ff;
+  border-color: #6e96ed;
+}
+[data-theme='dark'] .theme-options button svg {
+  color: inherit;
+}
+[data-theme='dark'] :is(.history, .rows label) {
+  border-color: var(--edge);
+}
+[data-theme='dark'] .danger {
+  color: #ff929f;
+}
+[data-theme='dark'] .primary {
+  border-color: #648aff;
+}
+[data-theme='dark'] .card {
+  --shade: color-mix(in srgb, var(--ink) 53%, #10172a);
+  border-color: color-mix(in srgb, var(--end) 27%, #182039);
+  background: linear-gradient(113deg, #1b2742, var(--shade));
+  box-shadow:
+    0 5px 0 color-mix(in srgb, var(--ink) 45%, #101525),
+    0 8px 20px #070c2038;
+}
+[data-theme='dark'] .card:hover:not(:disabled) {
+  background: linear-gradient(113deg, #28385a, var(--shade));
+  border-color: var(--end);
+}
+[data-theme='dark'] .card:before {
+  background: #ffffff0c;
+  box-shadow: 0 0 0 16px #ffffff06;
+}
+[data-theme='dark'] .copy {
+  color: var(--bg);
+}
+[data-theme='dark'] .play {
+  color: #17233d;
+  background: var(--end);
+}
+[data-theme='dark'] .stage {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--ink) 50%, #162440), #141e35);
+  color: var(--bg);
+  border: 1px solid var(--edge);
+}
+[data-theme='dark'] .stage :is(.runner b, .tiles b, .wheelWrap output, .reel div) {
+  color: #182748;
+}
+[data-theme='dark'] .stage .progress {
+  background: var(--end);
+}
+[data-theme='dark'] .stage .pager button {
+  color: var(--bg);
+}
+[data-theme='dark'] .stage .tiles button {
+  background: #ffffff10;
+}
+[data-theme='dark'] .stage .tiles button:hover {
+  background: #ffffff30;
+}
+[data-theme='dark'] .stage .tiles button b {
+  background: var(--bg);
+}
