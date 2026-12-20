@@ -9,8 +9,6 @@ export const games = [
   'Truy tìm kho báu',
   'Xúc xắc',
 ]
-// Durations include the hold on the final frame before showing the name.
-export const durations = [5600, 60000, 60000, 7200, 12400, 60000, 5500, 60000, 10200]
 export function numberRoster(students: Student[]) {
   const used = new Set<number>()
   let next = students.reduce((n, s) => Math.max(n, validSerial(s.serial) ? s.serial + 1 : 1), 1)

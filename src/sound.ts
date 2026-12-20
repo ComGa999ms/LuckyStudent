@@ -7,8 +7,9 @@ export function soundtrack(
   volume: number,
   game: number,
   n: number,
-  index: number, misses=0,
+  index: number, misses=0, seed=0,mode=1,pass=false,
 ) {
+  if(mode===0)volume*=.42
   function note(
     from: number,
     to: number,
@@ -38,7 +39,20 @@ export function soundtrack(
     play(t: number) {
       if (!ctx || !volume) return
       const cross = (at: number) => last < at && t >= at
-      if (game === 8) {
+      if(mode===2&&[.26,.63].some(cross)){
+        note(190,790,.18,.17,0,'triangle')
+        note(680,130,.29,.18,.14,'triangle')
+      }
+      if(pass){
+        const stop=.76+seed%14/100
+        const beat=Math.floor(t*44)
+        if(t<stop&&beat!==tick){
+          tick=beat
+          const f=[392,494,587,784,659,587,494,440][beat%8]
+          note(f,f,.19,.15,0,'triangle')
+        }
+        if(cross(stop))note(350,40,.36,.45,0,'triangle')
+      } else if (game === 8) {
         const hitCount = contacts.filter((c) => c/1.55 <= t).length
         if (t < 0.09 && Math.floor(t * 55) !== tick) {
           tick = Math.floor(t * 55)
@@ -50,7 +64,7 @@ export function soundtrack(
         }
       } else if (game === 0 || game === 6) {
         const steps = game === 0 ? n * 6 - index : n * Math.ceil(32 / n) + index
-        const pos = Math.round(travel(t) * steps)
+        const pos = Math.round(travel(t,game===0?seed:0) * steps)
         if (tick !== pos && t - last > 0 && ctx.currentTime >= nextClick) {
           note(game === 0 ? 1360 : 940, 380, 0.046, 0.13, 0, 'triangle')
           nextClick = ctx.currentTime + 0.036

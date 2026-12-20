@@ -113,12 +113,12 @@ export function Pond({
   t,
   items,
   index,
-  miss,
+  miss,seed,
 }: {
   t: number
   items: Swimmer[]
   index: number
-  miss: number[]
+  seed:number; miss: number[]
 }) {
   const idle = useRef(0)
   const [, refresh] = useState(0)
@@ -242,6 +242,8 @@ export function Pond({
       })}
       {[[.17,32+reach],[.6,32+reach-11],[retry?.765:2,32+reach-10]].map(([start,at])=>
         p>start&&p<start+.12&&<div key={start} className="splashRing" style={{left:at+'%'}}/>)}
+      {retry&&p>.67&&<div className="junk" style={{left:x+'%',top:y+'%',transform:'translate(-50%,-10%) rotate('+recoil*4+'deg)'}}>{['🩴','🥫','🧱','🎒','🥾'][(seed+attempt)%5]}</div>}
+      {t>0&&p<.67&&<div className="commentary">Nhấn Space để kéo nhanh</div>}
       {caption && <div className="catchCall">{caption}</div>}
     </div>
   )

@@ -1,0 +1,31 @@
+.showOptions{display:grid;gap:10px;padding:5px 0}
+.showOptions>div{display:flex;gap:6px;flex-wrap:wrap}
+.showOptions button[aria-pressed=true]{background:#174994;color:#fff;border-color:#174994}
+.showOptions label{display:flex;align-items:center;gap:10px;cursor:pointer;margin:0}
+.showOptions input[type=checkbox]{width:20px;height:20px;accent-color:#2256b9}
+.bonus,.twist,.commentary,.rarity{background:#11284ef2;color:#ffdd73;border:2px solid #ffffff54;box-shadow:0 5px 15px #09243630;font-size:clamp(13px,min(4cqw,4cqh),30px);font-weight:900;padding:.5em 1em;border-radius:2em}
+.bonus{display:block;margin:0 auto 12px;width:fit-content}
+.twist,.commentary,.rarity{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);z-index:10;white-space:nowrap;pointer-events:none}
+.twist{bottom:22%;font-size:5cqw}
+.rarity{top:3%;bottom:auto}
+.junk{position:absolute;font-size:12cqh;z-index:8}
+.quest.sea.leg1{background:linear-gradient(#271544,#714cb1 45%,#214587 46%,#169cbe)}
+.quest.sea.leg2{background:linear-gradient(#7b2537,#ff965d 45%,#184466 46%,#116e89)}
+.passScene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5cqh;background:radial-gradient(ellipse at 50% 45%,#7749bb,#241846 78%);color:white;font-size:min(5cqw,5cqh)}
+.passScene strong{max-width:90%;overflow-wrap:anywhere}
+.passOrb{font-size:22cqh;line-height:1.1;filter:drop-shadow(0 1cqh 2cqh #ffc54e80)}
+.passLine,.lottery>div{display:flex;justify-content:center;gap:1.5cqw}
+.passLine b,.lottery b{display:grid;place-items:center;background:#fff;color:#14294d;border-radius:50%;width:min(15cqw,15cqh);aspect-ratio:1;box-shadow:inset 0 -.1em .1em #0002,0 .1em .4em #0002}
+.passLine b:nth-child(3),.lottery b.fixed{background:#ffe078;transform:scale(1.14)}
+.lottery{color:#fff9dc;font-weight:900;letter-spacing:.16em;font-size:min(4cqw,4cqh)}
+.lottery>div{padding:2cqh 0;letter-spacing:0}
+.lottery b{width:min(.95em,18cqh);font-size:min(.82em,12cqh);line-height:1.2}
+.lottery b.fixed{color:#771b2d}
+.slotBody .reel{height:32cqh}
+.slotBody:has(.reel[style*="hidden"]) .lottery{transform:translateY(16cqh)}
+.game .stage .routeChips .here{box-shadow:0 0 2cqh #ffdb68;transition:transform .15s}
+@media(max-width:650px){.slotBody .reel{height:24cqh}.game>footer{gap:6px}.game .status{gap:7px}.game .podium{font-size:10px}.passLine b{font-size:4cqw}}
+
+
+.lottery small{color:white;font-weight:900;text-shadow:0 2px 3px #601633;display:block;margin-bottom:1cqh}
+.lottery b{width:min(1.08em,18cqh)}

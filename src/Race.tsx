@@ -132,11 +132,17 @@ const Terrain=memo(function Terrain({horse}:{horse:boolean}){
  {!horse&&<path d="M460 175V1125" stroke="#fff" strokeWidth="9" strokeDasharray="20 10"/>}
  </>
 })
-type Props={items:Student[];winner:number;t:number;game:number}
-export function Race({items,t,game,winner}:Props){
+type Props={seed:number;items:Student[];winner:number;t:number;game:number}
+export function Race({items,t,game,winner,seed}:Props){
  const horse=game===5
  const order=useMemo(()=>shuffle(items.map((_,i)=>i)),[items])
- const s=Math.min(1,Math.max(0,(t-.095)/.885))
+ const replay=horse&&t>=.84
+ const clock=replay?.94+.06*ease((t-.84)/.14):Math.min(1,Math.max(0,(t-.095)/(horse?.72:.885)))
+ const s=clock
+ const event=Math.floor(s*4)
+ const effect=(seed+event)%4
+ const power=!horse&&event<3?Math.sin(Math.PI*(s*4-event))**2:0
+ const actor=(seed+event*3)%Math.min(items.length,5)
  const zoom=ease((t-.025)/.064)
  const sprint=ease((s-.81)/.19)
  const rows=Math.min(horse?7:10,Math.ceil(Math.sqrt(items.length*1.8)))
@@ -146,33 +152,42 @@ export function Race({items,t,game,winner}:Props){
    const wave=.5+.32*Math.sin(s*19+j*4.2)+.18*Math.sin(s*27+j*1.76)
    const stagger=col*(horse?.017:.032)
    const spread=(1-sprint)*(.075*wave+stagger)+sprint*(idx===winner?0:.028+.052*wave+stagger)
-   const u=s-spread*(1-Math.exp(-s/.23))-stagger*Math.exp(-s/.23)
+   const boost=j===actor?power:0
+   const u=s+boost*(effect===0?.052:effect===1?-.065:0)-spread*(1-Math.exp(-s/.23))-stagger*Math.exp(-s/.23)
    const offset=(row-(rows-1)/2)*(horse?300:710)/rows
    const [cx,cy,a]=horse?circuit(u):[460+4890*u,650,0]
    const drift=horse?0:Math.sin(j*4.8+s*17)*40+Math.cos(j+s*9)*26
    const x=cx-offset*Math.sin(a)
-   const y=cy+offset*Math.cos(a)+drift+Math.sin(t*440+j)*3
-   return {idx,j,x,y,u,a}
+   const y=cy-boost*(effect===2?170:0)+offset*Math.cos(a)+drift+Math.sin(t*440+j)*3
+   return {idx,j,x,y,u,a,boost}
  })
  const lead=pack.reduce((a,b)=>a.u>b.u?a:b)
  const [cx,cy]=horse?circuit(lead.u-.028):[lead.x-365,650]
- const w=horse?2960-zoom*1680:2950-zoom*650
+ const top=[...pack].sort((a,b)=>b.u-a.u).slice(0,3)
+ const w=replay?1040:horse?2960-zoom*1680:2950-zoom*650
  const focusX=horse?1400+(cx-1400)*zoom:cx+550*(1-zoom)
  const focusY=650+(cy-650)*zoom
  return <div className={'courseMap '+(horse?'grass':'bay')}>
  <svg width="100%" height="100%" viewBox={[focusX-w/2,focusY-w*.23,w,w*.46].join(' ')} preserveAspectRatio="xMidYMid meet">
  <Terrain horse={horse}/>
- {pack.map(({idx,j,x,y,a})=>{
+ {pack.map(({idx,j,x,y,a,boost})=>{
  const turn=Math.cos(a)
- return <g key={idx} transform={'translate('+x+' '+y+') scale('+scale+')'} color={silks[j%8]}>
+ return <g key={idx} transform={'translate('+x+' '+y+') scale('+scale*(1+(effect===3?.85:0)*boost)+')'} color={silks[j%8]}>
+ {boost>.15&&<text y="-48" textAnchor="middle" fontSize="52">{['🚀','💤','🛸','👑'][effect]}</text>}
  <ellipse rx="39" ry="9" cy="23" fill="#13343e44"/>
  {!horse&&<path d="M-24 14L-87 4M-24 22L-75 28" stroke="#d2ffff" strokeWidth="4" opacity=".68"/>}
  <g transform={'scale('+(turn<0?-1:1)*(.15+.85*Math.min(1,Math.abs(turn)*2.2))+' 1)'}>
- <svg x="-46" y="-34" width="92" height="65">{horse?<Horse id={idx}/>:<Duck/>}</svg></g>
+ <svg x="-46" y="-34" width="92" height="65">{horse?<Horse id={idx}/>:<><Duck/>{j%3===0?<path d="M6 -17L22 -36L39 -17Z" fill="#ffd267" stroke="#794023" strokeWidth="2"/>:j%3===1?<path d="M9 -13H32Q28 1 20 -9Q12 1 9 -13" fill="#13273d"/>:null}</>}</svg></g>
  <circle cx="-28" cy="-18" r="17" fill="#fff" stroke="#15324a" strokeWidth="2"/>
  <text x="-28" y="-12" fontSize="18" fontWeight="900" fill="#14253c" textAnchor="middle">{items[idx].serial}</text>
  </g>})}
+ {replay&&<path d="M800 80V420" stroke="#ff3450" strokeWidth="4" strokeDasharray="9 5"/>}
  </svg>
+ {t>0&&<div className="podium"><b>{replay?'VAR · QUAY CHẬM':'DẪN ĐẦU'}</b>
+ {top.map(({idx},i)=><div key={idx}>{i+1}. #{items[idx].serial} · {items[idx].nickname||items[idx].name.split(' ').at(-1)}</div>)}</div>}
+ {t>0&&<div className="commentary">{s===0?Math.ceil((.095-t)*30):replay?'Xem lại pha cán đích':s>=1?'Đã có kết quả!':s>.8?'Nước rút! Cố lên nào!':
+ power>.15?'Vịt '+items[order[actor]].serial+[' bật tên lửa!',' ngủ quên rồi!',' bị đĩa bay nhấc bổng!',' hóa khổng lồ!'][effect]:
+ 'Số '+items[lead.idx].serial+' đang dẫn đầu!'}</div>}
  <div className="raceBadge">{s===0?(horse?'Sân vận động':'Sông xanh'):s===1?'Cán đích!':s>.85?'Nước rút!':Math.floor(s*100)+'% đường đua'}</div>
  </div>
 }

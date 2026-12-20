@@ -130,7 +130,10 @@ function Ticket({ progress, serial }: { progress: number; serial: number }) {
   )
 }
 
-function Present({ slot, serial, t }: Props) {
+function tier(seed:number){
+  return [55,80,95,99].filter(v=>seed%100>=v).length
+}
+function Present({ seed,slot, serial, t }: Props) {
   const open = ease((t - 0.666) / 0.113)
   const windup = Math.sin(Math.PI * clamp((t - 0.47) / 0.2))
   const shake = (Math.sin(t * 76) * 5 + Math.cos(t * 91) * 4) * windup
@@ -138,6 +141,9 @@ function Present({ slot, serial, t }: Props) {
   return (
     <div className="revealScene present">
       <div className="spotlight" />
+      <div className="rarity" style={{color:['#fff','#6dffdc','#dfadff','#ffe279','#ff9db5'][tier(seed)]}}>
+        {['★ Túi mù','★★ Hiếm','★★★ Sử thi','★★★★ Huyền thoại','★★★★★ Bí mật'][tier(seed)]}
+      </div>
       <div className="plinth" />
       <div
         className="stageShadow"
@@ -156,17 +162,17 @@ function Present({ slot, serial, t }: Props) {
             ')',
         }}
       >
-        <Token game={1} slot={slot} />
+        <Token game={1} slot={slot+seed} />
       </div>
       <Shower progress={clamp((t - 0.675) / 0.325)} />
       <Ticket progress={ease((t - 0.719) / 0.166)} serial={serial} />
     </div>
   )
 }
-function Pop({ t, slot, serial }: Props) {
+function Pop({ seed,t, slot, serial }: Props) {
   const burst = 0.655
   const drift = Math.sin(t * 15) * 16 * (1 - ease((t - 0.38) / 0.25))
-  const size = 0.74 + 0.45 * ease(t / 0.6) + 0.23 * ease((t - 0.56) / 0.095)
+  const size = 0.74 - (seed%2?.45:0)*Math.sin(Math.PI*clamp((t-.28)/.24))**2 + 0.45 * ease(t / 0.6) + 0.23 * ease((t - 0.56) / 0.095)
   const descent = ease((t - burst) / 0.258)
   return (
     <div className="revealScene carnival">
@@ -317,8 +323,8 @@ function Voyage({ t, serial }: Props) {
   )
 }
 
-type Props = { game: number; t: number; serial: number; slot: number }
-function Challenge({game,t,round}:{game:number;t:number;round:number}){
+type Props = { seed:number; speed:number; game: number; t: number; serial: number; slot: number }
+function Challenge({game,t,round,rounds}:{rounds:number;game:number;t:number;round:number}){
  const sea=game===7
  const n=3+round
  const [guess,pick]=useState(-1)
@@ -339,8 +345,8 @@ function Challenge({game,t,round}:{game:number;t:number;round:number}){
  const x=(i:number)=>12+76*i/(n-1)
  const goal=nums[target]
  const hint=[(goal-3)+' + 3', (goal+7)+' − 7', '2 × '+Math.floor(goal/2)+' + '+goal%2][round]
- return <div className={'quest '+(sea?'sea':'')}>
- <small>{sea?'HẢI TRÌNH':'THỬ TÀI GHI NHỚ'} · {round+1} / 3</small>
+ return <div className={'quest '+(sea?'sea leg'+round:'')}>
+ <small>{sea?['RỪNG DỪA','HANG NGỌC','ĐẢO NÚI LỬA'][round]:'THỬ TÀI GHI NHỚ'} · {round+1} / {rounds}</small>
  <p>{show?(guess===target?'Đúng rồi!':guess<0?'Đáp án đây!':'Suýt trúng rồi!'):guess>=0?'Cả lớp chốt chưa?':sea?'Đảo nào mang số '+hint+' ?':t<.16?'Nhớ hộp có chìa khóa nhé!':ready?'Chìa khóa ở đâu rồi?':'Nhìn kỹ, đừng chớp mắt!'}</p>
  {nums.map((num,i)=>{
  const a=moves[k][i],b=moves[k+1][i]
@@ -351,14 +357,16 @@ function Challenge({game,t,round}:{game:number;t:number;round:number}){
  <b>{gold&&!sea?'Chìa khóa':(guess===i?'✓ ':'')+(sea?num:String.fromCharCode(65+Math.round(a+(b-a)*u)))}</b>
  </button>})}
  {sea&&<svg className="boat" viewBox="0 0 100 60" style={{left:(show?x(target):guess>=0?x(guess):50)+'%'}}><path d="M6 41H94L77 57H23Z" fill="#85402d" stroke="#ffca6e" strokeWidth="4"/><path d="M48 0V38H10Z" fill="white"/><path d="M53 5V38H83Z" fill="#ff715a"/></svg>}
- <footer><meter min={0} max={1} value={t}/>{show?(round===2?'Sẵn sàng lộ diện!':'Qua chặng tiếp theo!'):'Đoán vui cùng lớp · Không đổi kết quả gọi tên'}</footer>
+ <footer><meter min={0} max={1} value={t}/>{show?(round===rounds-1?'Sẵn sàng lộ diện!':'Qua chặng tiếp theo!'):sea?'Tổ '+(round+1)+' chọn đảo nhé!':'Cùng tìm chìa khóa nhé!'}</footer>
  </div>
 }
 export function Mystery(props: Props) {
  if(props.game===3)return <Pop {...props}/>
- const phase=props.t*3/.82,round=Math.floor(phase)
- if(round<3)return <Challenge key={round} game={props.game} t={phase-round} round={round}/>
- const t=(props.t-.82)/.18
+ const rounds=props.game===1?[0,1,3][props.speed]:[1,3,3][props.speed]
+ const limit=rounds===0?0:rounds===1?.58:.82
+ const phase=limit?props.t*rounds/limit:0,round=Math.floor(phase)
+ if(round<rounds)return <Challenge rounds={rounds} key={round} game={props.game} t={phase-round} round={round}/>
+ const t=(props.t-limit)/(1-limit)
  return <div style={{'--seek':-10.8*t+'s'} as CSSProperties}>{props.game===1?<Present {...props} t={t}/>:<Voyage {...props} t={t}/>}</div>
 }
 
