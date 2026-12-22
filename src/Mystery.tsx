@@ -1,364 +1,234 @@
-import {random,shuffle} from './core'
-import { memo, useId, useState, type CSSProperties } from 'react'
-import { Art } from './Art'
+import {Cabinet,Plush,animals} from './ClawArt'
+import {extension,pins,radius,pinRadius,clawStep,type Run} from './arcadeMotion'
+import { memo,useState } from 'react'
+import './arcade.css'
 
-const hues = ['#ed4761', '#09ae9b', '#965cda', '#f58128', '#3184e8', '#d4509b']
-const ease = (x: number) => {
-  const v = Math.min(1, Math.max(0, x))
-  return v * v * (3 - 2 * v)
+const slots = [0,1,2,3,4,5,6]
+const colors = ['#ff9eab','#ffca66','#80dccc','#b7a4ff','#fc9967','#84c4ff','#ffd6ad']
+const clamp = (x:number)=>Math.min(1,Math.max(0,x))
+const ease = (x:number)=>clamp(x)**2*(3-2*clamp(x))
+const X = (i:number)=>100+i*100
+type Props = {
+  run?:Run;turn:number;game:number; serial?:number; slot:number; t:number; seed:number
+  onPick:(slot:number)=>void; onSnap:()=>void
 }
-const clamp = (x: number) => Math.min(1, Math.max(0, x))
-const Balloon = memo(function Balloon({ slot }: { slot: number }) {
-  const id = useId().replaceAll(':', '')
-  return (
-    <svg viewBox="0 0 120 144" className="balloon" aria-hidden>
+function Shell({game,children,caption,serial,t,turn,seed}:Props & {children:React.ReactNode;caption:string}){
+  return <div className={'arcade arcade'+game}>
+    <div className="cabinet">
+      <h3>{caption}</h3>
+      <div className="machine">{children}</div>
+    </div>
+    {serial!==undefined&&t>=.91&&(game!==3||!clawStep(seed,turn,t).fail)&&<div className="arcadePrize">STT <strong>{serial}</strong></div>}
+  </div>
+}
+function Buttons({top,height,label,disabled,choose,children}:{
+  top:number;height:number;label:string;disabled:(i:number)=>boolean;choose:(i:number)=>void
+  children:(i:number)=>React.ReactNode
+}){
+  return <div className="arcadeButtons" style={{top:top+'%',height:height+'%'}}>
+    {slots.map(i=><button key={i} aria-label={label+' '+(i+1)} disabled={disabled(i)}
+      onClick={()=>choose(i)}>{children(i)}</button>)}
+  </div>
+}
+
+function Croc(props:Props){
+  const {t,slot,serial,seed,onPick}=props
+  const [manual,press]=useState<number[]>([])
+  const playing=serial!==undefined
+  const count=2+seed%4
+  const order=[slot,...manual,...slots.map(i=>(slot+(i+1)*(1+seed%6))%7)]
+  const unique=[...new Set(order)]
+  const used=playing?unique.slice(0,Math.min(count,1+Math.max(manual.length,Math.floor(t/.76*count)))):[]
+  const snap=playing&&(t>=.76||manual.length>=count-1)
+  function bite(i:number){
+    if(!playing)return onPick(i)
+    press([...used.slice(1),i])
+    if(used.length+1>=count)props.onSnap()
+  }
+  const lift=snap?157:playing?4*Math.sin(t*35):0
+  const gaze=playing?(used[used.length-1]-3)*5:0
+  const caption=!playing?'Chọn một chiếc răng!':snap?'NGOẠM! Ai bị bắt rồi?':'Thoát rồi! Bấm tiếp hoặc chờ cá sấu chọn…'
+  return <Shell {...props} caption={caption}>
+    <svg viewBox="0 0 800 440" aria-hidden className="croc">
       <defs>
-        <radialGradient id={id} cx=".32" cy=".27" r=".82">
-          <stop stopColor="#fff" stopOpacity=".5" />
-          <stop offset=".5" stopColor="white" stopOpacity=".02" />
-          <stop offset="1" stopColor="#420334" stopOpacity=".45" />
-        </radialGradient>
+        <linearGradient id="enamel" x2=".25" y2="1">
+          <stop stopColor="#fff"/><stop offset=".65" stopColor="#fff9e6"/><stop offset="1" stopColor="#b4cbdc"/>
+        </linearGradient>
+        <linearGradient id="lime" x2="0" y2="1">
+          <stop stopColor="#ccee63"/><stop offset=".55" stopColor="#80d548"/><stop offset="1" stopColor="#39b65d"/>
+        </linearGradient>
+        <radialGradient id="mouth" cy=".8"><stop stopColor="#a73451"/><stop offset="1" stopColor="#481731"/></radialGradient>
+        <radialGradient id="iris" cy=".7"><stop stopColor="#377b77"/><stop offset="1" stopColor="#122743"/></radialGradient>
       </defs>
-      <path d="M60 108q-15 7 0 18t-1 17" stroke="#48577b" strokeWidth="2" fill="none" />
-      <path d="M60 106l-8 8h16Z" fill={hues[slot % 6]} />
-      <ellipse cx="60" cy="55" rx="46" ry="52" fill={hues[slot % 6]} />
-      <ellipse cx="60" cy="55" rx="46" ry="52" fill={'url(#' + id + ')'} />
-      <path
-        d="M28 37Q32 21 48 17"
-        fill="none"
-        stroke="#ffffffb8"
-        strokeLinecap="round"
-        strokeWidth="8"
-      />
-      <text x="60" y="76" textAnchor="middle" fill="#fff" fontSize="50" fontWeight="900">
-        ?
-      </text>
-    </svg>
-  )
-})
-
-const Island = memo(function Island() {
-  return (
-    <svg viewBox="0 0 200 140" className="islet" aria-hidden>
-      <ellipse cx="99" cy="104" rx="96" ry="30" fill="#86f1d9" stroke="#dcffff" strokeWidth="4" />
-      <path d="M10 99Q28 63 76 70Q133 48 186 99Q166 128 100 125Q36 125 10 99" fill="#f3aa49" />
-      <ellipse cx="98" cy="90" rx="83" ry="26" fill="#ffe099" />
-      <path d="M60 94Q71 63 46 30" fill="none" stroke="#8c4b32" strokeWidth="11" />
-      <path
-        d="M48 36Q12 28 7 57Q9 27 30 23L10 15Q31 3 51 24Q83 -1 95 25Q82 19 62 30Q90 30 85 54Q68 35 51 36Q28 48 27 64Q15 41 48 36"
-        fill="#198f60"
-      />
-      <circle cx="48" cy="36" r="8" fill="#955233" />
-      <circle cx="59" cy="38" r="7" fill="#6e402b" />
-      <path
-        d="M103 76L139 100M105 100L138 73"
-        stroke="#d74b32"
-        strokeWidth="10"
-        strokeLinecap="round"
-      />
-    </svg>
-  )
-})
-
-export const Token = memo(function Token({ game, slot }: { game: number; slot: number }) {
-  return (
-    <div className="token" style={{ animationDelay: -(slot % 7) * 0.47 + 's' }}>
-      {game === 3 ? (
-        <Balloon slot={slot} />
-      ) : game === 7 ? (
-        <Island />
-      ) : (
-        <div className="giftWrap" style={{ filter: 'hue-rotate(' + (slot % 6) * 58 + 'deg)' }}>
-          <Art i={1} />
-        </div>
-      )}
-    </div>
-  )
-})
-
-function Shower({ progress, coins = false }: { progress: number; coins?: boolean }) {
-  if (progress <= 0 || progress >= 1) return null
-  return (
-    <>
-      {Array.from({ length: 48 }, (_, i) => {
-        const a = i * 2.39996
-        const x = Math.cos(a) * (18 + (i % 12) * 4) * progress
-        const y = (-70 + 50 * Math.sin(a)) * progress + 105 * progress ** 2
-        return (
-          <i
-            key={i}
-            className={coins ? 'shard coin' : 'shard'}
-            style={{
-              transform:
-                'translate(' +
-                x +
-                'cqh,' +
-                y +
-                'cqh) rotate(' +
-                i * progress * 83 +
-                'deg) scaleX(' +
-                (0.45 + Math.abs(Math.sin(i + 11 * progress))) +
-                ')',
-              background: coins ? '#ffcb37' : hues[i % 6],
-              opacity: clamp((1 - progress) * 4),
-            }}
-          />
-        )
+      <ellipse cx="400" cy="406" rx="330" ry="28" fill="#087e7730"/>
+      <path d="M35 165Q-5 367 110 393Q400 461 690 393Q805 367 765 165Z" fill="#26ab62" stroke="#14584b" strokeWidth="9"/>
+      <path d="M56 322Q400 390 744 322Q723 407 400 411Q77 407 56 322" fill="#cdec78"/>
+      <path d="M57 166Q21 326 115 348Q400 415 685 348Q779 326 743 166Z" fill="url(#mouth)" stroke="#b73951" strokeWidth="15"/>
+      <path d="M188 332Q204 249 344 253Q400 260 456 253Q596 249 612 332L400 374Z" fill="#fc7884"/>
+      <path d="M400 265v29" stroke="#cb4258" strokeWidth="8" strokeLinecap="round"/>
+      <path d="M66 321Q400 411 734 321" stroke="#ff8c83" strokeWidth="42" fill="none" strokeLinecap="round"/>
+      {slots.map(i=>{
+        const down=used.includes(i)
+        return <g key={i} transform={'translate('+X(i)+' '+(360-4*(i-3)**2)+') rotate('+((i-3)*4)+')'}>
+          <ellipse cy="2" rx="46" ry="14" fill="#a1374b"/>
+          <g className={'incisor tooth'+i+(down?' pressed':'')}>
+            <path d="M-39 0Q-46 -42 -29 -76Q-20 -93 0 -94Q20 -93 29 -76Q46 -42 39 0Q0 13 -39 0" fill="url(#enamel)" stroke="#854256" strokeWidth="4"/>
+            <path d="M-27 -40Q-26 -74 -7 -80" stroke="white" strokeWidth="9" strokeLinecap="round" fill="none"/>
+            <text y="-23" fill="#433445" textAnchor="middle" fontWeight="900" fontSize="33">{i+1}</text>
+          </g>
+          {down&&<path d="M-15 -12L-3 -2L17 -24" fill="none" stroke="#257b66" strokeWidth="7" strokeLinecap="round"/>}
+        </g>
       })}
-    </>
-  )
-}
-function Ticket({ progress, serial }: { progress: number; serial: number }) {
-  return (
-    <div
-      className="prizeTicket"
-      style={{
-        transform:
-          'translateY(' +
-          24 * (1 - progress) +
-          'cqh) rotate(' +
-          -15 * (1 - progress) +
-          'deg) scale(' +
-          (0.52 + 0.48 * progress) +
-          ')',
-        opacity: progress,
-      }}
-    >
-      <small>STT</small>
-      <strong>{serial}</strong>
-    </div>
-  )
+      {snap&&<rect x="37" y="157" width="726" height="167" rx="80" fill="#6eca52"/>}
+      <g className={snap?'upper snap':'upper'} style={{transform:'translateY('+lift+'px)'}}>
+        {[0,1,2,3,4,5].map(i=><path key={i} transform={'translate('+(150+100*i)+' '+(175-3*(i-2.5)**2)+')'}
+          d="M-30 0Q-23 51 -8 62Q0 69 8 62Q23 51 30 0" fill="url(#enamel)" stroke="#622e40" strokeWidth="4"/>)}
+        <path d="M99 143Q122 76 240 69Q400 14 560 69Q678 76 701 143" fill="url(#lime)" stroke="#14584b" strokeWidth="8"/>
+        {[226,574].map((cx,i)=><g key={cx} transform={'translate('+cx+' 91)'}>
+          <ellipse rx="90" ry="85" fill="url(#lime)" stroke="#14584b" strokeWidth="8"/>
+          <ellipse rx="65" ry="62" fill="#fffdf0" stroke="#438540" strokeWidth="4"/>
+          {snap?<path d="M-39 5Q0 -38 39 5" fill="none" stroke="#173c40" strokeWidth="11" strokeLinecap="round"/>:
+          <g style={{transform:'translate('+(gaze+(i?-9:9))+'px,7px)',transition:'transform .2s'}}>
+            <circle r="37" fill="url(#iris)"/><circle r="24" fill="#112237"/>
+            <circle cx="-12" cy="-14" r="10" fill="white"/><circle cx="12" cy="7" r="5" fill="white"/>
+          </g>}
+        </g>)}
+        <path d="M36 175C-6 119 65 89 160 119Q272 154 335 112Q400 77 465 112Q528 154 640 119C735 89 806 119 764 175Q738 209 650 186Q400 229 150 186Q62 209 36 175Z" fill="url(#lime)" stroke="#14584b" strokeWidth="8"/>
+        {[352,448].map(x=><ellipse key={x} cx={x} cy="146" rx="16" ry="10" fill="#21754f"/>)}
+        {[92,708].map(x=><g key={x}><ellipse cx={x} cy="163" rx="33" ry="13" fill="#ffae77"/><path d={'M'+(x-27)+' 132q24 -10 52 0'} fill="none" stroke="#f3ffad" strokeWidth="8" strokeLinecap="round"/></g>)}
+      </g>
+    </svg>
+    {!snap&&<Buttons top={52} height={32} label="Bấm răng" disabled={i=>used.includes(i)} choose={bite}>
+      {()=>null}
+    </Buttons>}
+  </Shell>
 }
 
-function Present({ slot, serial, t }: Props) {
-  const open = ease((t - 0.666) / 0.113)
-  const windup = Math.sin(Math.PI * clamp((t - 0.47) / 0.2))
-  const shake = (Math.sin(t * 76) * 5 + Math.cos(t * 91) * 4) * windup
-  const hop = Math.abs(Math.sin(t * Math.PI * 6)) * (1 - ease((t - 0.35) / 0.19))
-  return (
-    <div className="revealScene present">
-      <div className="spotlight" />
-      <div className="plinth" />
-      <div
-        className="stageShadow"
-        style={{ opacity: 0.4 - hop * 0.25, transform: 'scale(' + (1 - hop * 0.4) + ')' }}
-      />
-      <div
-        className="unwrap"
-        style={{
-          transform:
-            'translateY(' +
-            (-19 * hop + 9 * open) +
-            'cqh) rotate(' +
-            shake +
-            'deg) scale(' +
-            (1 + 0.05 * windup - 0.2 * open) +
-            ')',
-        }}
-      >
-        <Token game={1} slot={slot} />
-      </div>
-      <Shower progress={clamp((t - 0.675) / 0.325)} />
-      <Ticket progress={ease((t - 0.719) / 0.166)} serial={serial} />
-    </div>
-  )
+function Claw(props:Props){
+  const {slot,t,serial,seed,onPick,turn}=props
+  const playing=serial!==undefined
+  const {p,fail}=clawStep(seed,turn,t)
+  const aim=X(slot)
+  const right=ease(p/.2),left=ease((p-.65)/.17)
+  const x=playing?400+(aim-400)*(right-left):400
+  const y=102+141*(ease((p-.2)/.21)-ease((p-.49)/.18))
+  const release=fail?.60:.83
+  const grip=ease((p-.4)/.08)-ease((p-release+.025)/.055)
+  const picked=playing&&p>.45
+  const drop=clamp((p-release)/(fail?.13:.105))
+  const bounce=clamp((p-(fail?.73:.935))/.065)
+  const kick=fail?58:0
+  const startY=fail?305-141*ease(.11/.18):164
+  const floor=fail?305:267
+  const freeY=startY-kick*drop+(floor-startY+kick)*drop**2
+  const swing=(aim-400)/300*13*Math.sin(left*2*Math.PI)*Math.sin(left*Math.PI)
+  const toyY=!picked?305:p<release?y+62:freeY-16*Math.sin(Math.PI*bounce)*(1-bounce)
+  const squash=1-.14*Math.sin(Math.PI*bounce)
+  const chute=playing&&!fail?ease((p-.66)/.14):0
+  const caption=!playing?(turn?'Tuột rồi! Chọn lại bé cũ hoặc đổi bé khác nhé!':'Chọn bé thú bạn muốn gắp'):
+    fail&&p>=.6?'Ôi, tuột mất rồi!':
+    t>=.85?(turn===0?'Một phát ăn ngay!':'Gắp được rồi!'):
+    p<.2?(turn===0?animals[slot]+' số '+(slot+1):'Lần '+(turn+1)+' · '+animals[slot]):
+    p<.49?'Hạ càng…':'Giữ chặt nha!'
+  return <Shell {...props} caption={caption}>
+    <svg viewBox="0 0 800 440" aria-hidden>
+      <Cabinet/>
+      {playing&&<g>
+        <rect x={aim-41} y="377" width="82" height="37" rx="18" fill="#fff2bc" stroke="#76365d" strokeWidth="3"/>
+        <text x={aim} y="405" textAnchor="middle" fill="#5a2857" fontSize="26" fontWeight="900">{slot+1}</text>
+      </g>}
+      {slots.filter(i=>!playing||i!==slot).map(i=><g key={i} transform={'translate('+X(i)+' 305)'}><g className={'plush plush'+i}><Plush i={i}/></g></g>)}
+      {chute>0&&<g transform={'translate(0 '+(1-chute)*364+') scale(1 '+chute+')'}>
+        <rect x="316" y="194" width="168" height="171" rx="28" fill="#352665" stroke="#ffca77" strokeWidth="7"/>
+        <text x="400" y="351" textAnchor="middle" fontWeight="900" fontSize="24" fill="#fff3c7">NHẬN QUÀ</text>
+      </g>}
+      {playing&&<g transform={'translate('+(picked&&!fail?x:aim)+' '+(toyY+55*(1-squash))+') rotate('+swing+' 0 -57) scale('+(2-squash)+' '+squash+')'}>
+        <Plush i={slot}/>
+      </g>}
+      <rect x={x-39} y="48" width="78" height="30" rx="12" fill="url(#claw-rail)" stroke="#27214a" strokeWidth="5"/>
+      {[-24,24].map(dx=><circle key={dx} cx={x+dx} cy="63" r="9" fill="#493967"/>)}
+      <path d={'M'+x+' 62V'+y} stroke="#392854" strokeWidth="12"/>
+      <path d={'M'+x+' 68V'+y} stroke="#b4d7ff" strokeWidth="6" strokeDasharray="4 3"/>
+      <g transform={'translate('+x+' '+y+')'}>
+        {[-1,1].map(d=><g key={d} transform={'scale('+d+' 1) rotate('+(-16+grip*15)+')'}>
+          <path d="M6 5L47 44Q53 73 31 88" stroke="#292451" strokeWidth="18" fill="none" strokeLinecap="round"/>
+          <path d="M6 5L47 44Q53 73 31 88" stroke="url(#claw-rail)" strokeWidth="10" fill="none" strokeLinecap="round"/>
+          <circle cx="47" cy="44" r="10" fill="url(#claw-gold)" stroke="#392854" strokeWidth="4"/>
+          <path d="M36 84l-6 5" stroke="#ff739d" strokeWidth="10" strokeLinecap="round"/>
+        </g>)}
+        <rect x="-34" y="-22" width="68" height="46" rx="15" fill="url(#claw-gold)" stroke="#492859" strokeWidth="6"/>
+        <rect x="-24" y="-13" width="48" height="26" rx="12" fill="#3d285d"/>
+        <path d="M-12 -4v6M12 -4v6M-4 3q4 6 8 0" stroke="#9bfff1" strokeWidth="3" fill="none" strokeLinecap="round"/>
+      </g>
+    </svg>
+    {!playing&&<Buttons top={53} height={41} label="Gắp thú" disabled={()=>false} choose={onPick}>
+      {i=><span>{i+1}</span>}
+    </Buttons>}
+  </Shell>
 }
-function Pop({ t, slot, serial }: Props) {
-  const burst = 0.655
-  const drift = Math.sin(t * 15) * 16 * (1 - ease((t - 0.38) / 0.25))
-  const size = 0.74 + 0.45 * ease(t / 0.6) + 0.23 * ease((t - 0.56) / 0.095)
-  const descent = ease((t - burst) / 0.258)
-  return (
-    <div className="revealScene carnival">
-      <div className="clouds" />
-      {t < burst && (
-        <div
-          className="targetBall"
-          style={{
-            transform:
-              'translate(' + drift + 'cqw,' + Math.sin(t * 28) * 3 + 'cqh) scale(' + size + ')',
-          }}
-        >
-          <Balloon slot={slot} />
-        </div>
-      )}
-      {[0.13, 0.34, 0.55].map((start, j) => {
-        const v = (t - start) / 0.21
-        if (v < 0 || v > 1 || t >= burst) return null
-        return (
-          <svg
-            className="dart"
-            key={j}
-            viewBox="0 0 145 46"
-            style={{
-              left: (j === 1 ? 110 - 130 * v : -10 + 107 * v) + '%',
-              top:
-                (j === 0
-                  ? 27 - 14 * Math.sin(v * Math.PI)
-                  : j === 1
-                    ? 87 - 9 * Math.sin(v * Math.PI)
-                    : 80 - v * 58) + '%',
-              transform: 'translate(-50%,-50%) rotate(' + (j === 1 ? 180 : j === 2 ? -17 : 0) + 'deg)',
-            }}
-          >
-            <path fill="#fff" stroke="#353760" strokeWidth="3" d="M10 18H112V8L143 22L112 36V27H10Z" />
-            <path fill="#ff565e" stroke="#9c2f53" strokeWidth="2" d="M3 3H30L52 22 30 42H3L19 22Z" />
-          </svg>
-        )
+
+const Pegboard=memo(function Pegboard(){
+  return <>
+    <defs>
+      <radialGradient id="glassBall" cx=".32" cy=".22" r=".82">
+        <stop stopColor="#fff7b0"/><stop offset=".32" stopColor="#ffcc46"/><stop offset=".78" stopColor="#ff7725"/><stop offset="1" stopColor="#ba3821"/>
+      </radialGradient>
+      <radialGradient id="pinMetal" cx=".3" cy=".22" r=".8">
+        <stop stopColor="white"/><stop offset=".6" stopColor="#a5eaf8"/><stop offset="1" stopColor="#4295da"/>
+      </radialGradient>
+      <linearGradient id="board" x2="0" y2="1"><stop stopColor="#294385"/><stop offset="1" stopColor="#111b46"/></linearGradient>
+    </defs>
+    <rect x="36" y="6" width="728" height={426+extension} rx="32" fill="url(#board)" stroke="#68e6d0" strokeWidth="9"/>
+    <path d={'M54 54V'+(404+extension)+'M746 54V'+(404+extension)} stroke="#488ac9" strokeWidth="4" strokeLinecap="round"/>
+    {pins.map(({x,y},i)=><g key={i}>
+      <circle cx={x} cy={y+4} r={pinRadius+1} fill="#090d34"/>
+      <circle cx={x} cy={y} r={pinRadius} fill="url(#pinMetal)"/>
+    </g>)}
+    {slots.map(i=><g key={i}>
+      <rect x={X(i)-45} y={354+extension} width="90" height="60" rx="9" fill={colors[i]} opacity=".65"/>
+      <text x={X(i)} y={394+extension} fontWeight="900" fontSize="31" fill="#16244a" textAnchor="middle">{i+1}</text>
+      {i>0&&<path d={'M'+(X(i)-50)+' '+(355+extension)+'v59'} stroke="#bfeaff" strokeWidth="8" strokeLinecap="round"/>}
+    </g>)}
+  </>
+})
+function Marble(props:Props){
+  const {t,serial,onPick,run}=props
+  const active=serial!==undefined&&run
+  const frames=active?run.frames:[{x:400,y:28}]
+  const index=Math.min(1,t/.91)*(frames.length-1)
+  const i=Math.floor(index),a=frames[i],b=frames[Math.ceil(index)]
+  const x=a.x+(b.x-a.x)*(index-i),y=a.y+(b.y-a.y)*(index-i)
+  const camera=active?run.camera[i]+(run.camera[Math.ceil(index)]-run.camera[i])*(index-i):0
+  const landed=active&&run.hits.some(h=>h.pin===-2&&t>=h.t)
+  const caption=!active?'Chọn cửa thả bi':landed?'Vào ô '+(run.bin+1)+'!':y>290+extension?'Sắp vào ô rồi!':t<.3?'Lăn nào!':'Cả lớp đoán xem vào ô nào?'
+  return <Shell {...props} caption={caption}>
+    <svg viewBox={'0 '+camera+' 800 440'} aria-hidden>
+      <Pegboard/>
+      {landed&&<rect x={X(run.bin)-45} y={354+extension} width="90" height="60" rx="9" fill="#fff6a6" stroke="#fff" strokeWidth="4"/>}
+      {active&&run.hits.map((h,k)=>{
+        const p=(t-h.t)*45
+        if(p<0||p>1||h.pin<0)return null
+        const pin=pins[h.pin]
+        return <g key={k} opacity={1-p}>
+          <circle {...{cx:pin.x,cy:pin.y}} r={pinRadius} fill="#fff68e"/>
+          <circle cx={pin.x} cy={pin.y} r={10+24*p} stroke="#ffdd80" strokeWidth="3" fill="none"/>
+        </g>
       })}
-      <div
-        className="falling"
-        style={{
-          opacity: ease((t - burst) / 0.055),
-          transform:
-            'translateY(' +
-            (-33 + 38 * descent) +
-            'cqh) rotate(' +
-            12 * Math.sin(t * 44) * (1 - descent) +
-            'deg)',
-        }}
-      >
-        <svg viewBox="0 0 200 122" aria-hidden>
-          <path
-            d="M12 58L84 121M59 53L90 122M141 54L110 122M188 58L116 122"
-            stroke="#353857"
-            strokeWidth="2"
-            fill="none"
-          />
-          <path
-            d="M8 65C13 -18 187 -18 192 65Q163 47 144 65Q120 47 100 65Q80 47 56 65Q39 47 8 65"
-            fill="#ed4253"
-          />
-          <path
-            d="M55 65Q51 23 100 3Q84 24 100 65Q80 47 55 65M144 65Q149 23 100 3Q154 9 192 65Q163 47 144 65"
-            fill="#fff2dc"
-          />
-        </svg>
-        <Ticket progress={ease((t - burst) / 0.099)} serial={serial} />
-      </div>
-      <Shower progress={clamp((t - burst) / 0.32)} />
-    </div>
-  )
+      {active&&<>
+        {[5,4,3,2,1].map(n=>{
+          const point=frames[Math.max(0,i-5*n)]
+          return <circle key={n} cx={point.x} cy={point.y} r={radius-n*2} fill="#ffa146" opacity={.3-n*.05}/>
+        })}
+        <circle cx={x+2} cy={y+5} r={radius} fill="#080f33" opacity=".48"/>
+        <circle cx={x} cy={y} r={radius} fill="url(#glassBall)"/>
+        <ellipse cx={x-5} cy={y-7} rx="4" ry="3" fill="white"/>
+      </>}
+    </svg>
+    {!active&&<Buttons top={3} height={13} label="Thả bi cửa" disabled={()=>false} choose={onPick}>
+      {i=><span>{i+1}</span>}
+    </Buttons>}
+  </Shell>
 }
-function Voyage({ t, serial }: Props) {
-  const p = ease(t / 0.57)
-  const x = 10 + p * 65
-  const y = 57 - 22 * Math.sin(p * Math.PI * 2) - 7 * p
-  const found = ease((t - 0.55) / 0.15)
-  return (
-    <div className="revealScene voyage">
-      <div
-        className="chart"
-        style={{ transform: 'scale(' + (1 + found * 1.4) + ')', opacity: 1 - found * 0.62 }}
-      >
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <polyline
-            points={Array.from({ length: 81 }, (_, i) => {
-              const u = i / 80
-              return 10 + 65 * u + ',' + (57 - 22 * Math.sin(2 * u * Math.PI) - 7 * u)
-            }).join(' ')}
-            stroke="#fff1c3"
-            strokeWidth=".7"
-            strokeDasharray="1.8 1"
-            fill="none"
-          />
-        </svg>
-        <div className="islandA">
-          <Island />
-        </div>
-        <div className="islandB">
-          <Island />
-        </div>
-        <div className="islandC">
-          <Island />
-        </div>
-        <div
-          className="pirate"
-          style={{
-            left: x + '%',
-            top: y + '%',
-            transform:
-              'translate(-50%,-75%) rotate(' +
-              (10 * Math.sin(53 * t) - 9 * Math.cos(2 * p * Math.PI)) +
-              'deg)',
-            opacity: 1 - found,
-          }}
-        >
-          <svg viewBox="0 0 156 128" stroke="#482630" strokeWidth="4" strokeLinejoin="round">
-            <path d="M8 86L147 82 115 119H40Z" fill="#ab5732" />
-            <path d="M10 92H140M83 7V90" stroke="#813b29" strokeWidth="7" />
-            <path d="M75 16L12 72H74ZM90 15Q130 44 143 70H90Z" fill="#fff5db" />
-            <path d="M57 32L57 74H42V47ZM100 25L115 40V69H100Z" fill="#e14b45" stroke="none" />
-            <circle cx="54" cy="102" r="6" fill="#ffca48" />
-            <circle cx="84" cy="102" r="6" fill="#ffca48" />
-            <path d="M22 121q12 -8 24 0t24 0t24 0t24 0t24 0" stroke="white" fill="none" />
-          </svg>
-        </div>
-      </div>
-      <div
-        className="chest"
-        style={{
-          opacity: found,
-          transform:
-            'translateY(' +
-            (42 - found * 28) +
-            'cqh) scale(' +
-            found +
-            ') rotate(' +
-            Math.sin(t * 101) * 5 * Math.sin(Math.PI * clamp((t - 0.61) / 0.17)) +
-            'deg)',
-        }}
-      >
-        <Art i={7} />
-      </div>
-      <Shower coins progress={clamp((t - 0.773) / 0.227)} />
-      <Ticket progress={ease((t - 0.784) / 0.105)} serial={serial} />
-    </div>
-  )
+export function Arcade(props:Props){
+  return props.game===1?<Croc {...props}/>:props.game===3?<Claw {...props}/>:<Marble {...props}/>
 }
-
-type Props = { game: number; t: number; serial: number; slot: number }
-function Challenge({game,t,round}:{game:number;t:number;round:number}){
- const sea=game===7
- const n=3+round
- const [guess,pick]=useState(-1)
- const [target]=useState(()=>random(n))
- const [nums]=useState(()=>shuffle(Array.from({length:n},(_,i)=>i+5+round*4)))
- const [moves]=useState(()=>{
- const seq=[Array.from({length:n},(_,i)=>i)]
- for(let i=0;i<4+round*2;i++){
- const next=[...seq[i]],a=next[target],b=(a+1+random(n-1))%n
- seq.push(next.map(v=>v===a?b:v===b?a:v))
- }
- return seq
- })
- const show=t>.81
- const ready=sea||t>.55
- const tick=clamp((t-.16)/.38)*(moves.length-1)
- const k=Math.min(moves.length-2,Math.floor(tick)),u=ease(tick-k)
- const x=(i:number)=>12+76*i/(n-1)
- const goal=nums[target]
- const hint=[(goal-3)+' + 3', (goal+7)+' − 7', '2 × '+Math.floor(goal/2)+' + '+goal%2][round]
- return <div className={'quest '+(sea?'sea':'')}>
- <small>{sea?'HẢI TRÌNH':'THỬ TÀI GHI NHỚ'} · {round+1} / 3</small>
- <p>{show?(guess===target?'Đúng rồi!':guess<0?'Đáp án đây!':'Suýt trúng rồi!'):guess>=0?'Cả lớp chốt chưa?':sea?'Đảo nào mang số '+hint+' ?':t<.16?'Nhớ hộp có chìa khóa nhé!':ready?'Chìa khóa ở đâu rồi?':'Nhìn kỹ, đừng chớp mắt!'}</p>
- {nums.map((num,i)=>{
- const a=moves[k][i],b=moves[k+1][i]
- const gold=i===target&&(show||(!sea&&t<.16))
- return <button key={i} disabled={!ready||show} onClick={()=>pick(i)} className={gold?'gold':''}
- style={{width:86/n+'%',left:x(sea?i:a+(b-a)*u)+'%',top:32+(sea?Math.sin(i*4+t*10)*3:Math.sign(b-a)*10*Math.sin(Math.PI*u))+'%'}}>
- <Token game={game} slot={sea?i:0}/>
- <b>{gold&&!sea?'Chìa khóa':(guess===i?'✓ ':'')+(sea?num:String.fromCharCode(65+Math.round(a+(b-a)*u)))}</b>
- </button>})}
- {sea&&<svg className="boat" viewBox="0 0 100 60" style={{left:(show?x(target):guess>=0?x(guess):50)+'%'}}><path d="M6 41H94L77 57H23Z" fill="#85402d" stroke="#ffca6e" strokeWidth="4"/><path d="M48 0V38H10Z" fill="white"/><path d="M53 5V38H83Z" fill="#ff715a"/></svg>}
- <footer><meter min={0} max={1} value={t}/>{show?(round===2?'Sẵn sàng lộ diện!':'Qua chặng tiếp theo!'):'Đoán vui cùng lớp · Không đổi kết quả gọi tên'}</footer>
- </div>
-}
-export function Mystery(props: Props) {
- if(props.game===3)return <Pop {...props}/>
- const phase=props.t*3/.82,round=Math.floor(phase)
- if(round<3)return <Challenge key={round} game={props.game} t={phase-round} round={round}/>
- const t=(props.t-.82)/.18
- return <div style={{'--seek':-10.8*t+'s'} as CSSProperties}>{props.game===1?<Present {...props} t={t}/>:<Voyage {...props} t={t}/>}</div>
-}
-

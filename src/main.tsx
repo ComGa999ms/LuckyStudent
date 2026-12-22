@@ -39,15 +39,16 @@ import './winter.css'
 import { ThemeButton, useTheme, themeValue } from './Theme'
 import lotteryMusic from '../nhac-xo-so.mp3?url&inline'
 const Game = lazy(() => import('./Game'))
+const oldTitles:Record<number,string>={1:'Hộp quà bí ẩn',3:'Nổ bóng bay',7:'Truy tìm kho báu'}
 const lines = [
   ['Vòng quay', 'may mắn'],
-  ['Hộp quà', 'bí ẩn'],
+  ['Bấm răng', 'cá sấu'],
   ['Đua vịt'],
-  ['Nổ bóng bay'],
+  ['Gắp thú'],
   ['Câu cá', 'may mắn'],
   ['Đua ngựa'],
   ['Máy quay', 'tên'],
-  ['Truy tìm', 'kho báu'],
+  ['Thả bi', 'mê cung'],
   ['Xúc xắc'],
 ]
 const defaults = { selected: '', sound: true, volume: 0.55, repeat: false, theme: themeValue('system') }
@@ -356,7 +357,7 @@ function App() {
                   {h.label}
                 </strong>
                 <small>
-                  {games[h.game]} · {new Date(h.when).toLocaleString('vi-VN')}
+                  {h.gameTitle===games[h.game]?h.gameTitle:oldTitles[h.game]??games[h.game]} · {new Date(h.when).toLocaleString('vi-VN')}
                 </small>
               </div>
             ))}

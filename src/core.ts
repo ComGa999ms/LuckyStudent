@@ -1,16 +1,14 @@
 export const games = [
   'Vòng quay may mắn',
-  'Hộp quà bí ẩn',
+  'Bấm răng cá sấu',
   'Đua vịt',
-  'Nổ bóng bay',
+  'Gắp thú',
   'Câu cá may mắn',
   'Đua ngựa',
   'Máy quay tên',
-  'Truy tìm kho báu',
+  'Thả bi mê cung',
   'Xúc xắc',
 ]
-// Durations include the hold on the final frame before showing the name.
-export const durations = [5600, 60000, 60000, 7200, 12400, 60000, 5500, 60000, 10200]
 export function numberRoster(students: Student[]) {
   const used = new Set<number>()
   let next = students.reduce((n, s) => Math.max(n, validSerial(s.serial) ? s.serial + 1 : 1), 1)
@@ -35,6 +33,7 @@ export type Room = {
 export type RecordItem = {
   id: string
   classId: string
+  gameTitle?: string
   game: number
   when: number
   serial?: number
@@ -124,6 +123,7 @@ export function record(data: Data, r: Room, person: Student, game: number, repea
     id: uid(),
     classId: r.id,
     game,
+    gameTitle: games[game],
     when: Date.now(),
     serial: numberRoster(r.students).find((s) => s.id === person.id)?.serial,
     person: person.id,

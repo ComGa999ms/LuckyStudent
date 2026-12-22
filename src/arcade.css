@@ -1,0 +1,58 @@
+.arcade{
+  position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(circle,#fff6 2px,transparent 3px) 0 0/38px 38px,linear-gradient(#abedff,#d2ffe0);
+  color:#163a49
+}
+.arcade3{background:radial-gradient(circle,#fff7 2px,transparent 3px) 0 0/32px 32px,linear-gradient(130deg,#fbd2ff,#fff0c7);color:#653260}
+.arcade7{background:radial-gradient(ellipse,#314384,#091739);color:#cdfcff}
+.cabinet{width:min(98cqw,151cqh)}
+.arcade h3{color:inherit;margin:0 0 2cqh;font-weight:900;font-size:clamp(15px,min(4.4cqw,5.4cqh),44px)}
+.machine{position:relative;aspect-ratio:800/440}
+.machine>svg{width:100%;height:100%;display:block;overflow:visible}
+.arcadeButtons{position:absolute;left:6.25%;width:87.5%;display:grid;grid-template-columns:repeat(7,1fr)}
+.arcadeButtons button{
+  background:none;border:0;box-shadow:none;outline-offset:2px;display:flex;align-items:flex-end;justify-content:center;
+  padding:0;min-height:0;min-width:0;opacity:1;height:100%;touch-action:manipulation
+}
+.arcadeButtons button span{
+  background:#ffe898;color:#35254b;box-shadow:0 .5cqh #c17343;border-radius:100px;display:grid;place-items:center;
+  width:70%;height:min(10cqh,6cqw);font-size:min(4.5cqh,3.9cqw);font-weight:900;transition:transform .16s
+}
+.arcadeButtons button:not(:disabled):is(:hover,:focus-visible) span{transform:translateY(-1cqh);background:#ffdd64}
+.arcade .arcadeButtons button:is(:hover,:active,:focus-visible){background:transparent;box-shadow:none}
+.arcade3 .plush{transition:transform .16s ease-out}
+.arcade7 .machine>svg{overflow:hidden}
+.arcadePrize{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%) rotate(-4deg);background:#fff7d5;border:.8cqh solid #ffbc44;border-radius:4cqh;padding:1cqh 4cqh;color:#31204b;font-weight:900;box-shadow:0 1cqh 4cqh #2c173e50;font-size:5cqh;white-space:nowrap}
+.arcadePrize strong{font-size:10cqh}
+@container (max-aspect-ratio: 1/1){
+  .arcadeButtons button span{height:9cqw}
+  .arcadeButtons button{min-height:38px}
+  .arcade h3{margin-bottom:4cqh}
+}
+.croc .incisor{transition:transform .17s ease-out}
+.croc .pressed{transform:translateY(3px) scale(.91,.38)}
+.croc .pressed text{opacity:0}
+.croc .upper.snap{animation:chomp .32s both}
+@keyframes chomp{
+  0%{transform:translateY(0)}
+  47%{transform:translateY(167px)}
+  72%{transform:translateY(147px)}
+  100%{transform:translateY(157px)}
+}
+.arcade1 .arcadeButtons button{background:transparent;box-shadow:none;border:none}
+.arcade1 .arcadeButtons button:nth-child(1),.arcade1 .arcadeButtons button:nth-child(7){top:-12%;position:relative}
+@media(prefers-reduced-motion:reduce){.croc .incisor{transition:none}}
+.machine:has(button:nth-child(1):enabled:is(:hover,:focus-visible)) :is(.tooth0,.plush0){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(2):enabled:is(:hover,:focus-visible)) :is(.tooth1,.plush1){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(3):enabled:is(:hover,:focus-visible)) :is(.tooth2,.plush2){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(4):enabled:is(:hover,:focus-visible)) :is(.tooth3,.plush3){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(5):enabled:is(:hover,:focus-visible)) :is(.tooth4,.plush4){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(6):enabled:is(:hover,:focus-visible)) :is(.tooth5,.plush5){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+.machine:has(button:nth-child(7):enabled:is(:hover,:focus-visible)) :is(.tooth6,.plush6){transform:translateY(-7px);filter:drop-shadow(0 0 6px #ffdc64)}
+
+.arcade3{background:radial-gradient(circle,#ffffff8a 2px,transparent 2.5px) 0 0/30px 30px,linear-gradient(145deg,#fee5ee,#f3d4ff 55%,#b4e6ff)}
+.arcade3 .machine>svg{filter:drop-shadow(0 1cqh 1cqh #67326331)}
+.arcade3 .arcadeButtons button span{height:min(7cqh,4.8cqw);background:#fff4c6;box-shadow:0 .45cqh #9f315b;font-size:min(4.6cqh,3.7cqw);border:2px solid #783660}
+.arcade3 .arcadePrize{top:46%;font-size:min(4cqh,5cqw);padding:0 3cqh}
+.arcade3 .arcadePrize strong{font-size:min(7cqh,9cqw)}
+@media (prefers-reduced-motion:reduce){.arcade3 .plush{transition:none}}

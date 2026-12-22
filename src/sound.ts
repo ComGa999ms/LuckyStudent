@@ -1,5 +1,6 @@
+import {type Run} from './arcadeMotion'
 import { contacts } from './Dice'
-import { travel } from './Effects'
+import { travel, spin } from './Effects'
 
 // Drive short transients from the same clock as the animation. No timers survive cancellation.
 export function soundtrack(
@@ -7,8 +8,9 @@ export function soundtrack(
   volume: number,
   game: number,
   n: number,
-  index: number, misses=0,
+  index: number, misses=0, seed=0,mode=1,pass=false,run?:Run,fail=false,
 ) {
+  if(mode===0)volume*=.42
   function note(
     from: number,
     to: number,
@@ -38,7 +40,20 @@ export function soundtrack(
     play(t: number) {
       if (!ctx || !volume) return
       const cross = (at: number) => last < at && t >= at
-      if (game === 8) {
+      if(mode===2&&[.26,.63].some(cross)){
+        note(190,790,.18,.17,0,'triangle')
+        note(680,130,.29,.18,.14,'triangle')
+      }
+      if(pass){
+        const stop=.76+seed%14/100
+        const beat=Math.floor(t*44)
+        if(t<stop&&beat!==tick){
+          tick=beat
+          const f=[392,494,587,784,659,587,494,440][beat%8]
+          note(f,f,.19,.15,0,'triangle')
+        }
+        if(cross(stop))note(350,40,.36,.45,0,'triangle')
+      } else if (game === 8) {
         const hitCount = contacts.filter((c) => c/1.55 <= t).length
         if (t < 0.09 && Math.floor(t * 55) !== tick) {
           tick = Math.floor(t * 55)
@@ -50,7 +65,8 @@ export function soundtrack(
         }
       } else if (game === 0 || game === 6) {
         const steps = game === 0 ? n * 6 - index : n * Math.ceil(32 / n) + index
-        const pos = Math.round(travel(t) * steps)
+        const pos = Math.round((game===0?travel(t,seed):spin(t,seed).value) * steps)
+        if(game===6&&(seed%2?[.4,.69]:[.55]).some(cross))note(220,1380,.38,.16,0,'triangle')
         if (tick !== pos && t - last > 0 && ctx.currentTime >= nextClick) {
           note(game === 0 ? 1360 : 940, 380, 0.046, 0.13, 0, 'triangle')
           nextClick = ctx.currentTime + 0.036
@@ -75,20 +91,22 @@ export function soundtrack(
           if(cue(.67)) i===misses?note(400,1260,.76,.15):note(640,110,.42,.17)
         }
       } else if (game === 3) {
-        if ([0.13, 0.34, 0.55].some(cross)) note(1350, 230, 0.41, 0.19)
-        if (cross(0.655)) {
-          note(1420, 38, 0.16, 0.5, 0, 'triangle')
-          note(170, 50, 0.18, 0.24)
+        if(cross(.9*.46))note(190,720,.34,.17)
+        if(cross(.9*(fail?.6:.83)))note(820,280,.23,.18)
+        if(cross(.9*(fail?.73:.935)))note(165,62,.11,.22)
+        if(!fail&&cross(.86))[659,831,988].forEach((f,i)=>note(f,f,.21,.11,.065*i))
+      } else if (game === 7&&run) {
+        const hit=run.hits.find(h=>cross(h.t))
+        if(hit){
+          const f=hit.pin<0?360:760+hit.pin%7*72
+          note(f,f*.85,.14,Math.min(.22,hit.force/1300))
+          note(f*2,f*1.8,.055,.045)
         }
-        if (cross(0.79)) note(780, 530, 0.25, 0.14)
-      } else if (game === 7) {
-        if ([0.04, 0.14, 0.24, 0.34, 0.44].some(cross)) note(220, 470, 0.28, 0.12)
-        if ([0.59, 0.65, 0.7, 0.75].some(cross)) note(160, 60, 0.13, 0.24, 0, 'triangle')
-        if (cross(0.96)) [640, 800, 960, 1280].forEach((f, i) => note(f, f, 0.33, 0.11, i * 0.09))
-      } else {
-        if ([0.16, 0.327, 0.43, 0.49, 0.53, 0.58, 0.617, 0.65].some(cross))
-          note(240 + t * 365, 110, 0.17, 0.2, 0, 'triangle')
-        if (cross(0.942)) note(330, 1520, 0.5, 0.2)
+      } else if(game===1){
+        const tooth=Math.floor(t/.76*(2+seed%4))
+        if(tooth!==tick&&t<.76)note(420,820,.12,.16)
+        tick=tooth
+        if(cross(.76))note(320,42,.22,.38,0,'triangle')
       }
       last = t
     },

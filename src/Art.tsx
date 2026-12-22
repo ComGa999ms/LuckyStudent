@@ -66,21 +66,18 @@ function Illustration({ i }: { i: number }) {
               <circle cx="96" cy="76" r="5" fill="white" stroke="none" />
               <path d="M86 17Q99 -5 114 17L101 42Z" fill={red} />
             </g>,
-            <g transform="rotate(-9 100 90)">
-              <rect x="44" y="71" width="113" height="80" rx="10" fill={red} />
-              <path d="M46 91h109" stroke="#cc2448" strokeWidth="9" />
-              <path d="M88 78h24v73H88Z" fill={gold} />
-              <g className="lid">
-                <path
-                  fill={gold}
-                  fillRule="evenodd"
-                  d="M98 64C9 57 46 -28 101 48C157 -27 184 62 98 64ZM85 51Q55 20 61 43Q65 50 85 51M116 51Q150 20 141 44Q137 51 116 51"
-                />
-                <circle cx="100" cy="52" r="13" fill={gold} />
-                <rect x="34" y="57" width="132" height="32" rx="7" fill={red} />
-                <path d="M86 57h28v32H86Z" fill={gold} />
-                <path d="M44 69v-4h29m-17 38v26" stroke="#ffc3ac" strokeWidth="5" />
-              </g>
+            <g transform="rotate(-6 100 85)">
+              <rect x="18" y="56" width="164" height="94" rx="37" fill="#6adc7f"/>
+              <rect x="27" y="71" width="146" height="66" rx="29" fill="#802546"/>
+              <ellipse cx="100" cy="118" rx="36" ry="14" fill="#ff828a" stroke="none"/>
+              {[58,142].map(x=><g key={x}>
+                <circle cx={x} cy="53" r="31" fill="#87e56f"/><circle cx={x} cy="51" r="22" fill={white}/>
+                <circle cx={x+3} cy="54" r="10" fill="#16354a"/><circle cx={x} cy="49" r="3" fill="white" stroke="none"/>
+              </g>)}
+              {[45,72,100,128,155].map(x=><path key={x} d={'M'+(x-11)+' 79h22l-11 25Z'} fill={white}/>)}
+              <rect x="14" y="65" width="172" height="23" rx="11" fill="#9dea70"/>
+              <path d="M85 76h3m24 0h3" strokeWidth="6"/>
+              {[57,86,114,143].map(x=><rect key={x} x={x-10} y="116" width="20" height="22" rx="8" fill={white}/>)}
             </g>,
             <g>
               <path
@@ -106,23 +103,17 @@ function Illustration({ i }: { i: number }) {
               />
             </g>,
             <g>
-              {[
-                [-26, 58, 64, 2],
-                [21, 142, 66, 0],
-                [4, 102, 49, 1],
-              ].map(([a, x, y, c]) => (
-                <g key={x} transform={'translate(' + x + ' ' + y + ') rotate(' + a + ')'}>
-                  <path d="M0 42Q-16 62 0 79T0 109" fill="none" strokeWidth="2" />
-                  <path d="M0 40C-39 31 -51 -36 0 -36S38 31 0 40L6 47H-6Z" fill={fill(c)} />
-                  <path
-                    d="M-21 -10Q-19 -22 -9 -24"
-                    stroke="#fff"
-                    opacity=".85"
-                    strokeWidth="7"
-                    fill="none"
-                  />
-                </g>
-              ))}
+              <rect x="33" y="11" width="134" height="147" rx="20" fill={red}/>
+              <rect x="42" y="30" width="116" height="98" rx="10" fill="#b9f0ff"/>
+              <path d="M100 30V50M100 45L69 68L74 91M100 45L131 68L126 91" stroke="#413965" strokeWidth="7" fill="none"/>
+              <circle cx="100" cy="45" r="11" fill={gold}/>
+              {[75,125].map(x=><circle key={x} cx={x} cy="78" r="12" fill={gold}/>)}
+              <ellipse cx="100" cy="100" rx="35" ry="28" fill={gold}/>
+              <path d="M84 94v4m32-4v4" strokeWidth="6"/>
+              <ellipse cx="100" cy="109" rx="13" ry="10" fill="#fff6de" stroke="none"/>
+              <path d="M97 106h6l-3 3Z"/>
+              <rect x="84" y="137" width="34" height="11" rx="4" fill="#543250"/>
+              <circle cx="58" cy="142" r="7" fill={gold}/>
             </g>,
             <g>
               <path d="M34 131Q48 84 72 51T149 21" fill="none" stroke="#744339" strokeWidth="10" />
@@ -175,21 +166,13 @@ function Illustration({ i }: { i: number }) {
               ))}
               <rect x="21" y="132" width="148" height="15" rx="6" fill={gold} />
             </g>,
-            <g transform="rotate(-7 100 88)">
-              <g className="lid">
-                <path d="M39 90L29 53Q20 16 66 17H128Q155 17 160 44L161 88" fill={gold} />
-                <path d="M45 72L40 46Q39 30 62 30H129Q145 30 148 70Z" fill="#743946" />
-                {[63, 105, 135, 84, 117, 73, 147, 47].map((x, j) => (
-                  <circle key={j} cx={x} cy={76 - (j % 3) * 9} r="14" fill={gold} />
-                ))}
-                <path d="M88 71L65 49 74 38H102L111 49Z" fill={fill(5)} />
-                <path d="M69 49h38M78 50l10 18 9-18" fill="none" stroke="white" strokeWidth="2" />
-              </g>
-              <rect x="31" y="78" width="139" height="70" rx="8" fill={wood} />
-              <path d="M32 108H168M32 130H168" />
-              <path d="M32 78H169V148H154V93H47V148H32Z" fill={gold} />
-              <rect x="85" y="84" width="31" height="35" rx="5" fill={gold} />
-              <path d="M100 98v10" strokeWidth="7" />
+            <g transform="rotate(-6 100 85)">
+              <rect x="33" y="12" width="134" height="146" rx="20" fill={blue}/>
+              <rect x="42" y="22" width="116" height="126" rx="14" fill="#343266"/>
+              {[0,1,2,3].map(j=><g key={j}>{[0,1,2,3].map(k=><circle key={k} cx={55+k*25+j%2*12} cy={49+j*23} r="5" fill={white} stroke="none"/>)}</g>)}
+              <path d="M102 19L80 44L117 65L86 91" fill="none" stroke="#ffe471" strokeDasharray="4 6"/>
+              <circle cx="86" cy="91" r="15" fill={red}/><circle cx="81" cy="85" r="4" fill="white" stroke="none"/>
+              {[0,1,2].map(k=><rect key={k} x={47+k*36} y="128" width="34" height="19" rx="5" fill={[red,gold,fill(5)][k]}/>)}
             </g>,
             <g transform="rotate(-13 100 80)">
               <path d="M36 49L98 19Q104 15 113 21L166 53V122L102 155 36 119Z" fill={white} />

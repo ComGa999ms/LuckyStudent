@@ -1,3 +1,4 @@
+import {retryClaw} from './retry.mjs'
 import { chromium } from 'playwright'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -63,12 +64,13 @@ try {
   for (const i of [1, 3, 7]) {
     await game(i)
     await snap('board' + i)
-    await p.locator('.tiles button').first().click()
+    await p.locator('.arcadeButtons button').first().click()
     await p.waitForTimeout(2700)
     await snap('play' + i)
-    if(i!==3)await click('Tua tới kết quả')
-    await p.waitForFunction(() => Number(document.querySelector('.prizeTicket')?.style.opacity) > 0.95)
-    const ticket = await p.locator('.prizeTicket strong').innerText()
+    await click('Tua tới kết quả')
+    if(i===3)await retryClaw(p)
+    await p.waitForFunction(() => !!document.querySelector('.arcadePrize'))
+    const ticket = await p.locator('.arcadePrize strong').innerText()
     await snap('ticket' + i)
     await p.locator('.winner').waitFor()
     assert.equal(await p.locator('.winner h2').innerText(), 'STT ' + ticket)

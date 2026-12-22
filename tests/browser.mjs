@@ -1,3 +1,4 @@
+import {retryClaw} from './retry.mjs'
 import { chromium } from 'playwright'
 import assert from 'node:assert/strict'
 import JSZip from 'jszip'
@@ -69,9 +70,10 @@ try {
   for (let i = 0; i < 9; i++) {
     if (i) await page.locator('.card').nth(i).click()
     await text('Còn lượt · ' + (34 - i)).waitFor()
-    if ([1, 3, 7].includes(i)) await page.locator('.tiles button').first().click()
+    if ([1, 3, 7].includes(i)) await page.locator('.arcadeButtons button').first().click()
     else await click('Bắt đầu')
     if([1,2,5,7].includes(i)) await click('Tua tới kết quả')
+    if(i===3)await retryClaw(page)
     await page.locator('.winner').waitFor()
     const name = await page.locator('.winner strong').innerText()
     assert.notEqual(name, 'Nguyễn An (Bắp)')

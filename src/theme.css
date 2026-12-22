@@ -95,7 +95,7 @@ nav .theme-options button {
   color: #edf3ff;
   border-color: #405376;
 }
-[data-theme='dark'] button:not(.card, .primary, .tiles button):hover:not(:disabled),
+[data-theme='dark'] button:not(.card, .primary, .tiles button, .arcadeButtons button):hover:not(:disabled),
 [data-theme='dark'] select:hover {
   background: #33466a;
 }

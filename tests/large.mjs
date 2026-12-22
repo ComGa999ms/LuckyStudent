@@ -27,9 +27,7 @@ try {
       await page.getByText('Còn lượt · ' + size).waitFor()
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
       if ([1, 3, 7].includes(i)) {
-        assert.equal(await page.locator('.tiles button').count(), 20)
-        await page.locator('.pager button').last().click()
-        await page.getByLabel('Chọn 21', { exact: true }).waitFor()
+        assert.equal(await page.locator('.arcadeButtons button').count(), 7)
       }
       if (i === 0) assert.equal(await page.locator('.wheel>div').count(), size)
       await page.getByLabel('Về trang chủ').click()

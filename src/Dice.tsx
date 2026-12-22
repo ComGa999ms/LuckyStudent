@@ -107,9 +107,10 @@ function Die({ side, t, roll }: { side: number; t: number; roll: number }) {
   )
 }
 
-export function Dice({ t:clock, rolls,path }: { t: number; rolls: number[];path:number[] }) {
+export function Dice({ t:clock, rolls,path,extra }: { extra:string; t: number; rolls: number[];path:number[] }) {
  const t=Math.min(1,clock*1.55)
- const step=Math.floor(Math.min(1,Math.max(0,(clock-.51)/.41))*(path.length-1))
+ const end=path.length-1-(extra?1:0)
+ const step=extra&&clock>.91?end+1:Math.floor(Math.min(1,Math.max(0,(clock-.51)/(extra?.30:.41)))*end)
   const still = t >= landed
   return (
     <div className={'diceTable' + (still ? ' resting' : '')}>
@@ -118,16 +119,16 @@ export function Dice({ t:clock, rolls,path }: { t: number; rolls: number[];path:
           <Die side={-1} t={t} roll={rolls[0]} />
           <Die side={1} t={t} roll={rolls[1]} />
         </div>
-        <div className="diceRule">{path.length?'Xuất phát ở STT '+path[0]+' · Đếm vòng qua các bạn còn lượt':'Chọn điểm xuất phát ngẫu nhiên, rồi đi theo tổng số chấm'}</div>
+        <div className="diceRule">{extra&&clock>.81?"✦ "+extra:path.length?'Xuất phát ở STT '+path[0]+' · Đếm vòng qua các bạn còn lượt':'Chọn điểm xuất phát ngẫu nhiên, rồi đi theo tổng số chấm'}</div>
         {still && (
           <div className="readout landing">
-            <span>{path.length>0 && <>Từ STT {path[0]} · </>}{rolls[0]+1} + {rolls[1]+1} = {rolls[0]+rolls[1]+2} bước</span>
+            <span>{rolls[0]+1} + {rolls[1]+1} = {rolls[0]+rolls[1]+2} bước</span>
             <strong>
               STT {path[step]??'–'}
             </strong>
           </div>
         )}
-        {still&&<div className="routeChips">{path.map((v,i)=><b key={i} className={i===step?'here':i>step?'future':''}>{i>step?'·':v}</b>)}</div>}
+        {still&&<div className="routeChips">{path.map((v,i)=><b key={i} className={i===step?'here':i>step?'future':''}>{i>step?(extra&&i===end+1?'✦':'·'):v}</b>)}</div>}
       </div>
     </div>
   )
